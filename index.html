@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>에너지 건축가 – 우리 집을 지어라!</title>
+<style>
+:root{
+  --ink:#2b2233; --sub:#6d6275; --edge:#2b2233;
+  --panel:#fbf4e4; --hi:#fffbf2; --lo:#e2d3b1;
+  --accent:#ff8a3d; --green:#5aa83c; --red:#d94a4a; --blue:#3a86ff;
+}
+*{box-sizing:border-box}
+html{background:#7ec8f5}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);font-size:17px;line-height:1.5;
+  background:linear-gradient(180deg,#7ec8f5 0,#b9e3ff 420px,#d9f0ff 700px,#e9f7ff);min-height:100vh;font-weight:500}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:18px;background:
+  linear-gradient(#6dbb3a 0 6px,#8a5a3b 6px) ;box-shadow:0 -3px 0 #4f8f2a;z-index:-1}
+button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit}
+img.px{image-rendering:pixelated;image-rendering:crisp-edges;width:22px;height:22px;vertical-align:-5px;flex:none}
+img.px.s{width:18px;height:18px;vertical-align:-3px}
+img.px.l{width:44px;height:44px}
+img.px.xl{width:44px;height:44px}
+.app{max-width:1220px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:900;letter-spacing:-.5px;color:#fff;
+  text-shadow:3px 3px 0 var(--edge),-1px -1px 0 var(--edge),1px -1px 0 var(--edge),-1px 1px 0 var(--edge)}
+.logo small{display:block;font-size:14px;font-weight:800;letter-spacing:0;text-shadow:2px 2px 0 var(--edge)}
+.logo img.px{width:46px;height:46px;filter:drop-shadow(3px 3px 0 rgba(43,34,51,.6))}
+.stages{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{padding:6px 12px;border:3px solid var(--edge);border-radius:4px;background:#e9e3d6;font-weight:900;font-size:14px;color:var(--sub);
+  box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #c9bfa9}
+.pill.on{background:var(--accent);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.3);box-shadow:inset 2px 2px 0 rgba(255,255,255,.4),inset -2px -2px 0 rgba(0,0,0,.2)}
+.pill.done{background:#cfe9bf;color:#2f6b1e}
+.card{background:var(--panel);border:3px solid var(--edge);border-radius:6px;padding:18px;margin-bottom:14px;
+  box-shadow:inset 3px 3px 0 var(--hi),inset -4px -4px 0 var(--lo),0 5px 0 rgba(43,34,51,.28)}
+h2{margin:0 0 6px;font-size:22px;font-weight:900} h3{margin:0 0 10px;font-size:18px;font-weight:900;display:flex;align-items:center;gap:6px}
+.hint{color:var(--sub);font-size:15px;margin:0 0 12px}
+.tag{display:inline-block;background:var(--ink);color:#ffd166;border-radius:3px;padding:2px 8px;font-size:12.5px;font-weight:900;letter-spacing:.3px}
+.btn{border:3px solid var(--edge);border-radius:4px;padding:10px 18px;font-weight:900;background:var(--accent);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.25);
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.38),inset -3px -3px 0 rgba(0,0,0,.22),0 4px 0 rgba(43,34,51,.35);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:inset -3px -3px 0 rgba(255,255,255,.25),inset 3px 3px 0 rgba(0,0,0,.25),0 1px 0 rgba(43,34,51,.35)}
+.btn.gray{background:#e4e0d8;color:var(--ink);text-shadow:none}
+.btn.green{background:var(--green)}
+.btn.small{padding:6px 10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+input[type=text],textarea{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border:3px solid var(--edge);border-radius:4px;background:#fffdf7;
+  box-shadow:inset 3px 3px 0 #ece3cf}
+textarea{min-height:68px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #ffd166;outline-offset:0}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{border:3px solid var(--edge);border-radius:4px;padding:12px 10px;background:#fffdf7;text-align:center;font-weight:900;
+  box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #e6dcc6,0 4px 0 rgba(43,34,51,.25);transition:transform .1s}
+.opt img.px{display:block;margin:0 auto 6px}
+.opt small{display:block;font-weight:600;color:var(--sub);font-size:13px}
+.opt.sel{background:#fff1d6;transform:translateY(-3px);box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #f2cf8f,0 0 0 3px #ffd166,0 7px 0 rgba(43,34,51,.25)}
+.portrait{width:84px;height:105px;image-rendering:pixelated;display:block;margin:0 auto 6px}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-row .opt{padding:8px 14px;display:flex;align-items:center;gap:6px}
+.radio-row .opt img.px{display:inline;margin:0}
+
+/* ===== 3D 뷰 ===== */
+.bwrap{display:grid;grid-template-columns:1fr 280px;gap:14px}
+@media(max-width:920px){.bwrap{grid-template-columns:1fr}}
+.viewport{position:relative;border:3px solid var(--edge);border-radius:4px;overflow:hidden;height:min(62vh,600px);min-height:380px;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(180deg,#5fb4f0 0%,#a6dcff 55%,#e3f5ff 100%)}
+.viewport.winter{background:linear-gradient(180deg,#9fb3c8 0%,#cdd9e5 60%,#eef3f8 100%)}
+.viewport.summer{background:linear-gradient(180deg,#2f9cf0 0%,#7fd0ff 55%,#fff1c2 100%)}
+.viewport.thermal{background:linear-gradient(180deg,#0f1226,#222a4a)}
+.viewport canvas{width:100%;height:100%;display:block;touch-action:none;position:relative;z-index:1}
+.snow{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(#fff 1.6px,transparent 2px),radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#fff 2px,transparent 2.4px);
+  background-size:90px 90px,60px 60px,140px 140px;animation:snow 9s linear infinite}
+@keyframes snow{from{background-position:0 0,20px 0,40px 0}to{background-position:30px 450px,-20px 300px,60px 700px}}
+.glare{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(rgba(255,240,170,.85),rgba(255,220,120,.25) 45%,transparent 70%);animation:glare 3s ease-in-out infinite alternate}
+@keyframes glare{to{transform:scale(1.12)}}
+.hud{position:absolute;pointer-events:none;inset:0;z-index:3}
+.hud>*{pointer-events:auto}
+.hud-top{position:absolute;left:10px;right:64px;top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fffdf7;border:3px solid var(--edge);border-radius:4px;padding:3px 9px;font-weight:900;font-size:14px;
+  box-shadow:inset -2px -2px 0 #e6dcc6,0 3px 0 rgba(43,34,51,.3)}
+.chip.over{background:#ffd9d9;color:#a32020}
+.modes{position:absolute;left:10px;top:54px;display:flex;flex-direction:column;gap:6px}
+.mode{width:64px;padding:5px 2px 4px;border:3px solid var(--edge);border-radius:4px;background:#fffdf7;font-weight:900;font-size:11px;line-height:1.15;
+  box-shadow:inset 2px 2px 0 #fff,inset -3px -3px 0 #e6dcc6,0 3px 0 rgba(43,34,51,.3)}
+.mode img.px{display:block;margin:0 auto 2px;width:28px;height:28px}
+.mode.on{background:#ffd98a;box-shadow:inset 2px 2px 0 #fff3c9,inset -3px -3px 0 #e8b04d,0 0 0 3px #fff}
+.cam{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.cam button{width:44px;height:44px;border:3px solid var(--edge);border-radius:4px;background:#fffdf7;font-size:19px;font-weight:900;
+  box-shadow:inset 2px 2px 0 #fff,inset -3px -3px 0 #e6dcc6,0 3px 0 rgba(43,34,51,.3);display:flex;align-items:center;justify-content:center}
+.cam button:active{transform:translateY(2px)}
+.cutbox{position:absolute;right:10px;bottom:10px;background:#fffdf7;border:3px solid var(--edge);border-radius:4px;padding:4px 10px;font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px}
+.cutbox input{width:110px;accent-color:var(--accent)}
+.heightbox{position:absolute;left:84px;top:54px;background:#fffdf7;border:3px solid var(--edge);border-radius:4px;padding:4px 8px;font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px}
+.heightbox button,.turnbtn{width:28px;height:28px;border:2px solid var(--edge);border-radius:3px;background:#e9e3d6;font-weight:900}
+.turnbox{position:absolute;left:84px;top:96px;background:#fffdf7;border:3px solid var(--edge);border-radius:4px;padding:4px 8px;font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px}
+.helpline{position:absolute;left:84px;bottom:10px;right:280px;font-size:13px;font-weight:800;color:#fff;background:rgba(43,34,51,.72);border-radius:4px;padding:5px 10px}
+@media(max-width:640px){.helpline{display:none}}
+.tabs{display:flex;gap:6px;margin:10px 0 0;flex-wrap:wrap}
+.tab{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--edge);border-bottom:none;border-radius:4px 4px 0 0;background:#d8d2c6;padding:5px 12px 4px;font-weight:900;font-size:14px;color:var(--sub)}
+.tab.on{background:#4a4552;color:#fff}
+.hotbar{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#4a4552;border:3px solid var(--edge);border-radius:0 4px 4px 4px;box-shadow:inset 3px 3px 0 #5f5968,inset -3px -3px 0 #37333d}
+.slot{flex:none;width:70px;border:3px solid #2b2733;border-radius:3px;background:#8b8693;padding:4px 2px 3px;text-align:center;color:#fff;font-size:10.5px;font-weight:900;line-height:1.15;
+  box-shadow:inset 3px 3px 0 #a7a2ae,inset -3px -3px 0 #6c6775;text-shadow:1px 1px 0 #2b2733}
+.slot canvas{width:44px;height:44px;display:block;margin:0 auto 3px;image-rendering:pixelated}
+.slot.sel{background:#b9b3c2;border-color:#fff;box-shadow:inset 3px 3px 0 #d8d2df,inset -3px -3px 0 #8f8999,0 0 0 3px #ffd166}
+.slot .c{display:flex;align-items:center;justify-content:center;gap:2px;color:#ffe08a}
+.slot .c img.px{width:12px;height:12px;vertical-align:0}
+.tooldesc{background:#fffdf7;border:3px solid var(--edge);border-radius:4px;padding:8px 12px;font-size:14px;margin-top:8px;min-height:46px}
+.stars{color:#e8a000;letter-spacing:-1px}
+.missions{list-style:none;padding:0;margin:0}
+.missions li{display:flex;gap:8px;align-items:center;padding:6px 8px;border:2px solid #d8ccb0;border-radius:4px;background:#fffdf7;margin-bottom:6px;font-size:14px;font-weight:900}
+.missions li.ok{background:#e3f4d6;border-color:#8fc46e;color:#2f6b1e}
+.missions li img.px{width:30px;height:30px}
+.missions li small{display:block;font-weight:600;color:var(--sub);font-size:12.5px}
+.missions li .ck{margin-left:auto}
+.xp{height:16px;background:#3a3540;border:3px solid var(--edge);border-radius:3px;overflow:hidden;margin:4px 0 12px}
+.xp i{display:block;height:100%;background:repeating-linear-gradient(90deg,#8ee05a 0 10px,#6cc63d 10px 12px);transition:width .5s}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border:3px solid #fff;border-radius:4px;font-weight:900;
+  opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:92%;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.party{background:#ff8a3d;font-size:18px;text-shadow:2px 2px 0 rgba(0,0,0,.25);animation:jump .5s}
+@keyframes jump{0%{transform:translate(-50%,0) scale(.7)}60%{transform:translate(-50%,0) scale(1.08)}100%{transform:translate(-50%,0) scale(1)}}
+
+/* ===== 결과 ===== */
+.res-top{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media(max-width:920px){.res-top{grid-template-columns:1fr}}
+.grade{width:86px;height:86px;border:3px solid var(--edge);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff;
+  background:var(--accent);text-shadow:3px 3px 0 rgba(0,0,0,.3);box-shadow:inset 4px 4px 0 rgba(255,255,255,.35),inset -4px -4px 0 rgba(0,0,0,.2);flex:none;animation:jump .6s}
+.talk{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.talk .portrait{width:76px;height:95px;margin:0;flex:none}
+.talk .portrait.shiver{animation:shiver .12s infinite}
+.talk .portrait.hop{animation:hop 1s infinite}
+@keyframes shiver{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bubble{flex:1;background:#fffdf7;border:3px solid var(--edge);border-radius:4px;padding:11px 14px;font-weight:900;position:relative;min-height:84px}
+.bubble::before{content:"";position:absolute;left:-12px;top:22px;border:9px solid transparent;border-right:12px solid var(--edge);border-left:0}
+.bubble::after{content:"";position:absolute;left:-7px;top:25px;border:6px solid transparent;border-right:8px solid #fffdf7;border-left:0}
+.bubble .tip{display:block;font-weight:600;font-size:13.5px;color:var(--sub);margin-top:6px}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.toggles button{display:inline-flex;align-items:center;gap:5px;border:3px solid var(--edge);background:#fffdf7;border-radius:4px;padding:4px 10px;font-weight:900;font-size:14px;
+  box-shadow:inset -2px -2px 0 #e6dcc6,0 3px 0 rgba(43,34,51,.25)}
+.toggles button.on{background:#ffd98a;box-shadow:inset -2px -2px 0 #e8b04d,0 0 0 2px #fff}
+.score{display:grid;grid-template-columns:120px 1fr 38px;gap:8px;align-items:center;margin:7px 0;font-weight:900;font-size:15px}
+.score>span:first-child{display:flex;align-items:center;gap:6px}
+.gauge{height:18px;background:#3a3540;border:3px solid var(--edge);border-radius:3px;overflow:hidden}
+.gauge>i{display:block;height:100%;transition:width .8s}
+.money{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+.money td{padding:6px 4px;border-bottom:2px dashed #e2d3b1}
+.money td:first-child{display:flex;align-items:center;gap:6px}
+.money td:last-child{text-align:right;font-weight:900}
+.leak{display:grid;grid-template-columns:62px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:15px;font-weight:900}
+.legend{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:900}
+.legend i{width:16px;height:12px;border:2px solid var(--edge);display:inline-block}
+.diary{list-style:none;padding:0;margin:0}
+.diary li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:2px solid #e2d3b1;border-radius:4px;margin-bottom:6px;background:#fffdf7;font-size:15px;font-weight:700}
+.diary li.good{background:#eaf6e2;border-color:#b5dc9c} .diary li.bad{background:#fdeaea;border-color:#efb3b3}
+.diary li small{display:block;color:var(--sub);margin-top:2px;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--edge);border-radius:4px;padding:5px 10px;font-weight:900;font-size:14px;background:#ffe9a8;
+  box-shadow:inset 2px 2px 0 #fff6d5,inset -2px -2px 0 #e8c25a}
+.badge.no{background:#e6e2da;color:#9a93a3;box-shadow:none;border-color:#b9b2a6}
+.badge.no img.px{filter:grayscale(1) opacity(.5)}
+table.hist{width:100%;border-collapse:collapse;font-size:14.5px}
+table.hist th,table.hist td{padding:6px;border-bottom:2px dashed #e2d3b1;text-align:center}
+.nogl{padding:30px;text-align:center;font-weight:900;background:#fffdf7;height:100%}
+@media print{.noprint,header .stages{display:none!important}body{background:#fff}body::after{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><img class="px" id="logoIcon" alt=""><div>에너지 건축가<small>블록으로 에너지를 아끼는 우리 집을 지어라!</small></div></div>
+    <div class="stages"><span id="stages" class="stages"></span><button class="btn gray small noprint" id="soundBtn">소리 켬</button></div>
+  </header>
+  <main id="main"></main>
+  <div class="row noprint" style="justify-content:flex-end;margin-top:6px">
+    <button class="btn gray small" id="resetBtn">처음부터 다시</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const N = 14, H = 10;          // 땅 크기(가로·세로 14칸), 최대 높이 10칸
+const BUDGET = 8000, PRICE = 0.15;
+const GROUND_R = 1.2;          // 땅(흙)의 단열 값
+
+/* ---------- 블록 정의 ----------
+   R: 열 저항(클수록 열이 잘 안 빠져나감). 블록을 겹쳐 쌓으면 R이 더해집니다. */
+const BLOCKS = [
+  // 구조
+  {id:'f_bare',  cat:'struct', name:'콘크리트 바닥', cost:5,  R:1.0, tile:12, desc:'싸지만 차가워요. 열이 땅으로 잘 빠져나가요.'},
+  {id:'f_ins',   cat:'struct', name:'단열 바닥',     cost:15, R:3.0, tile:13, desc:'바닥 아래 단열재가 땅으로 새는 열을 막아요.'},
+  {id:'f_heat',  cat:'struct', name:'바닥 열선',     cost:25, R:1.0, tile:14, heat:true, desc:'바로 위가 집 안이면 전기로 바닥을 데워요. 단열이 없으면 열이 땅으로 새요!'},
+  {id:'f_insheat',cat:'struct',name:'단열+열선 바닥',cost:40, R:3.0, tile:15, heat:true, desc:'단열재 위에 열선을 깐 바닥이에요. 따뜻하지만 비싸요.'},
+  {id:'w_brick', cat:'struct', name:'벽돌',          cost:10, R:1.0, tile:3,  desc:'단열재가 없는 벽돌이에요. 두 겹으로 쌓으면 열이 덜 새요.'},
+  {id:'w_foam',  cat:'struct', name:'스티로폼 단열벽',cost:20, R:2.0, tile:4,  desc:'스티로폼 속 작은 공기 방울이 열의 이동을 막아요.'},
+  {id:'w_glass', cat:'struct', name:'유리섬유 단열벽',cost:28, R:3.0, tile:5,  desc:'가는 섬유 사이의 공기층이 열을 잘 막아요.'},
+  {id:'w_vac',   cat:'struct', name:'진공 단열벽',    cost:60, R:6.0, tile:6,  desc:'공기까지 뺀 최고급 단열재! 아주 비싸요.'},
+  // 창·문
+  {id:'win1', cat:'open', type:'window', name:'홑창',   cost:15, R:0.6, tile:7, tr:1.0,  desc:'유리 한 장. 햇빛은 잘 들지만 열이 많이 새요.'},
+  {id:'win2', cat:'open', type:'window', name:'이중창', cost:30, R:1.2, tile:8, tr:0.85, desc:'유리 두 장 사이 공기층이 열을 막아요.'},
+  {id:'win3', cat:'open', type:'window', name:'삼중창', cost:50, R:2.0, tile:9, tr:0.7,  desc:'유리 세 장! 열은 잘 막지만 비싸고 햇빛이 조금 줄어요.'},
+  {id:'door1',cat:'open', type:'door',   name:'나무 문', cost:15, R:0.8, tile:10, desc:'틈으로 바람이 들어와요.'},
+  {id:'door2',cat:'open', type:'door',   name:'단열 현관문',cost:35, R:2.0, tile:11, desc:'틈을 꼭 막은 문이에요.'},
+  {id:'awning',cat:'open', item:true, shape:'awning', name:'차양', cost:10, tile:31, desc:'창문 바로 위나 옆 바깥에 달면 여름 햇빛을 가려 줘요.'},
+  // 지붕
+  {id:'r_tile', cat:'roof', name:'기와 지붕',   cost:8,  R:0.85,tile:16, desc:'단열이 없는 지붕이에요. 따뜻한 공기는 위로 올라가요!'},
+  {id:'r_ins',  cat:'roof', name:'단열 지붕',   cost:20, R:3.0, tile:17, desc:'두꺼운 단열재로 위로 새는 열을 막아요.'},
+  {id:'r_slope', cat:'roof', shape:'slope', name:'경사 기와 지붕', cost:8, R:0.85, tile:16, desc:'비스듬한 지붕이에요. 화면을 돌린 방향 쪽으로 높아져요. (↻ 버튼으로 돌리기)'},
+  {id:'r_slope_ins', cat:'roof', shape:'slope', name:'경사 단열 지붕', cost:20, R:3.0, tile:17, desc:'단열재가 든 비스듬한 지붕이에요. 화면을 돌린 방향 쪽으로 높아져요.'},
+  {id:'r_solar',cat:'roof', name:'태양광 패널', cost:70, R:1.5, tile:18, side:19, solar:true, desc:'하늘이 보이는 곳에 놓으면 빛에너지를 전기 에너지로 바꿔요.'},
+  {id:'r_green',cat:'roof', name:'옥상 정원',   cost:40, R:2.5, tile:20, side:21, green:true, desc:'하늘이 보이는 곳에 놓으면 여름에 집을 시원하게 해 줘요.'},
+  // 꾸미기 벽·바닥 (구조 블록이라 단열에도 영향이 있어요)
+  {id:'w_plank', cat:'deco', name:'나무 판자',  cost:8,  R:1.2, tile:84, desc:'따뜻한 느낌의 나무 판자예요. 벽돌보다 열을 조금 더 막아요.'},
+  {id:'w_stone', cat:'deco', name:'돌 블록',    cost:6,  R:0.8, tile:85, desc:'튼튼한 돌이에요. 하지만 열은 잘 통해요.'},
+  {id:'w_white', cat:'deco', name:'흰색 벽',    cost:10, R:1.0, tile:86, desc:'깔끔한 흰색 벽이에요. (벽돌과 단열이 같아요)'},
+  {id:'w_mint',  cat:'deco', name:'민트색 벽',  cost:10, R:1.0, tile:87, desc:'산뜻한 민트색 벽이에요. (벽돌과 단열이 같아요)'},
+  {id:'w_yellow',cat:'deco', name:'노란색 벽',  cost:10, R:1.0, tile:88, desc:'밝은 노란색 벽이에요. (벽돌과 단열이 같아요)'},
+  {id:'w_pink',  cat:'deco', name:'분홍색 벽',  cost:10, R:1.0, tile:89, desc:'귀여운 분홍색 벽이에요. (벽돌과 단열이 같아요)'},
+  {id:'path',    cat:'deco', item:true, deco:true, name:'돌길',   cost:3, tile:100, desc:'마당에 길을 놓아 보세요. 꾸미기용이에요.'},
+  {id:'carpet',  cat:'deco', item:true, deco:true, name:'카펫',   cost:5, tile:96,  desc:'방바닥에 까는 카펫이에요. 꾸미기용이에요.'},
+  {id:'flowerbed',cat:'deco',item:true, deco:true, name:'꽃밭',   cost:5, tile:20, side:21, desc:'알록달록 꽃밭이에요. 꾸미기용이에요.'},
+  {id:'pond',    cat:'deco', item:true, deco:true, name:'연못',   cost:8, tile:101, desc:'마당에 작은 연못을 만들어요. 꾸미기용이에요.'},
+  {id:'bush',    cat:'deco', item:true, deco:true, name:'덤불',   cost:4, tile:42,  desc:'마당에 심는 작은 나무예요. 꾸미기용이에요.'},
+  {id:'fence',   cat:'deco', item:true, deco:true, rotate:true, name:'울타리', cost:4, tile:84, desc:'마당을 둘러 보세요. ↻ 버튼으로 방향을 돌려요.'},
+  {id:'lamppost',cat:'deco', item:true, deco:true, name:'가로등', cost:12, tile:98, desc:'마당을 밝히는 가로등이에요. 꾸미기용이에요.'},
+  {id:'mailbox', cat:'deco', item:true, deco:true, rotate:true, name:'우체통', cost:6, tile:97, desc:'집 앞에 우체통을 세워 보세요.'},
+  {id:'bench',   cat:'deco', item:true, deco:true, rotate:true, name:'벤치',   cost:8, tile:84, desc:'마당에서 쉬는 벤치예요.'},
+  // 가구·소품 (꾸미기용, 에너지에는 영향 없음)
+  {id:'bed',     cat:'furn', item:true, deco:true, rotate:true, name:'침대',   cost:30, tile:90, side:91, desc:'포근한 침대예요. ↻ 버튼으로 방향을 돌려요.'},
+  {id:'sofa',    cat:'furn', item:true, deco:true, rotate:true, name:'소파',   cost:25, tile:92, desc:'푹신한 소파예요.'},
+  {id:'table',   cat:'furn', item:true, deco:true, name:'식탁',   cost:15, tile:93, desc:'가족이 둘러앉는 식탁이에요.'},
+  {id:'chair',   cat:'furn', item:true, deco:true, rotate:true, name:'의자',   cost:6,  tile:93, desc:'식탁 옆에 놓는 의자예요.'},
+  {id:'bookshelf',cat:'furn',item:true, deco:true, rotate:true, name:'책장',   cost:20, tile:94, side:93, desc:'책이 가득한 책장이에요.'},
+  {id:'tv',      cat:'furn', item:true, deco:true, rotate:true, name:'텔레비전',cost:30, tile:95, desc:'거실에 놓는 텔레비전이에요. (꾸미기용)'},
+  {id:'easel',   cat:'furn', item:true, deco:true, rotate:true, name:'그림 이젤',cost:12, tile:103, desc:'그림을 그리는 이젤이에요. 화가 루미가 좋아해요!'},
+  {id:'fridge',  cat:'furn', item:true, deco:true, rotate:true, name:'냉장고', cost:35, tile:104, side:98, desc:'부엌에 놓는 냉장고예요. (꾸미기용)'},
+  {id:'stove',   cat:'furn', item:true, deco:true, rotate:true, name:'가스레인지',cost:25, tile:105, side:98, desc:'요리하는 가스레인지예요. (꾸미기용)'},
+  {id:'bathtub', cat:'furn', item:true, deco:true, rotate:true, name:'욕조',   cost:30, tile:106, side:86, desc:'목욕하는 욕조예요. (꾸미기용)'},
+  {id:'toy',     cat:'furn', item:true, deco:true, name:'장난감 상자', cost:8, tile:107, desc:'장난감이 든 상자예요.'},
+  {id:'stairs',  cat:'furn', shape:'slope', name:'계단', cost:10, R:1.2, tile:84, desc:'2층으로 올라가는 계단이에요. 화면을 돌린 방향 쪽으로 높아져요.'},
+  // 설비 (집 안에 놓아야 작동)
+  {id:'boiler', cat:'equip', item:true, name:'일반 보일러',  cost:60,  tile:22, heater:0.75, cap:60, desc:'연료의 화학 에너지로 집을 데워요. 한 대로 약 60칸을 데워요.'},
+  {id:'boiler2',cat:'equip', item:true, name:'고효율 보일러',cost:120, tile:23, heater:0.95, cap:70, desc:'버려지는 열을 다시 써서 연료를 아껴요. 약 70칸.'},
+  {id:'hp',     cat:'equip', item:true, name:'히트펌프',     cost:260, tile:24, heater:3, cap:80, cooler:true, desc:'바깥의 열을 옮겨 와 적은 전기로 난방·냉방을 해요. 약 80칸.'},
+  {id:'ac',     cat:'equip', item:true, name:'에어컨',       cost:80,  tile:25, cooler:true, desc:'여름에 집을 시원하게 해요. 전기를 꽤 써요.'},
+  {id:'fan',    cat:'equip', item:true, name:'선풍기',       cost:15,  tile:26, fan:true, desc:'전기를 조금 쓰지만 아주 더운 날엔 부족해요.'},
+  {id:'bulb',   cat:'equip', item:true, name:'백열전구',     cost:5,   tile:27, lamp:5, desc:'전기 에너지의 대부분이 빛이 아니라 열로 버려져요.'},
+  {id:'led',    cat:'equip', item:true, name:'LED 전등',     cost:15,  tile:28, lamp:1, desc:'적은 전기로 밝은 빛을 내요. 한 개가 약 30칸을 밝혀요.'},
+  {id:'thermo', cat:'equip', item:true, name:'스마트 온도조절기',cost:40, tile:30, smart:true, desc:'필요할 때만 난방해서 난방 에너지를 15% 아껴요.'},
+  {id:'plant',  cat:'equip', item:true, shape:'plant', name:'화분', cost:5, tile:29, plant:true, desc:'에너지와는 상관없지만 기분이 좋아져요.'}
+];
+const BY_ID = {}; BLOCKS.forEach(b=>BY_ID[b.id]=b);
+const CATS = [['struct','🧱 바닥·벽'],['open','🪟 창문·문'],['roof','🏠 지붕'],['equip','🔌 설비'],['deco','🎨 꾸미기'],['furn','🛋 가구·소품']];
+const isSolidId = id => !!id && !!BY_ID[id] && !BY_ID[id].item;
+const isCube = id => isSolidId(id) && !BY_ID[id].shape;
+
+const RESIDENTS = {
+  grandma:{name:'포근 할머니', desc:'추위를 아주 많이 타요', color:'#f4a6b8'},
+  coin:   {name:'알뜰이',     desc:'돈을 아끼는 게 제일 좋아요', color:'#ffd166'},
+  artist: {name:'화가 루미',   desc:'햇살 가득한 집이 좋아요', color:'#7fd8be'}
+};
+const WISHES = [
+  {id:'warmfloor',em:'🦶',name:'따뜻한 바닥'},{id:'sunny',em:'🌞',name:'햇살 가득한 집'},
+  {id:'solar',em:'🔋',name:'전기를 만드는 집'},{id:'garden',em:'🌿',name:'옥상 정원'},
+  {id:'cheapbill',em:'🧾',name:'요금이 적은 집'},{id:'cool',em:'🧊',name:'시원한 여름'},
+  {id:'big',em:'🏰',name:'넓은 집'},{id:'twofloor',em:'🏢',name:'2층 집'}
+];
+const PARTS = {floor:'바닥', wall:'벽', window:'창문', door:'문', roof:'지붕'};
+const K = (x,y,z)=>x+','+y+','+z;
+const unK = k=>k.split(',').map(Number);
+const DIRS = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+
+/* ======================================================================
+   집 분석 (열 흐름 계산) — 화면과 분리된 순수 함수
+   ====================================================================== */
+function analyze(blocks, s){
+  const get=(x,y,z)=>blocks[K(x,y,z)];
+  const solid=(x,y,z)=>isSolidId(get(x,y,z));
+  const inLot=(x,y,z)=>x>=0&&x<N&&z>=0&&z<N&&y>=0&&y<H;
+  // 1) 바깥 공기 채우기 → 닿지 못한 빈칸 = 집 안
+  const SX=N+2, vis=new Uint8Array(SX*(H+1)*SX);
+  const id3=(x,y,z)=>(y*SX+(z+1))*SX+(x+1);
+  const inDom=(x,y,z)=>x>=-1&&x<=N&&z>=-1&&z<=N&&y>=0&&y<=H;
+  const st=[[-1,0,-1]]; vis[id3(-1,0,-1)]=1;
+  while(st.length){const [x,y,z]=st.pop();
+    for(const [dx,dy,dz] of DIRS){const a=x+dx,b=y+dy,c=z+dz;
+      if(!inDom(a,b,c))continue; const k=id3(a,b,c); if(vis[k]||solid(a,b,c))continue; vis[k]=1; st.push([a,b,c]);}}
+  const interior=new Set();
+  for(let y=0;y<H;y++)for(let z=0;z<N;z++)for(let x=0;x<N;x++) if(!solid(x,y,z)&&!vis[id3(x,y,z)]) interior.add(K(x,y,z));
+  const isInt=(x,y,z)=>interior.has(K(x,y,z));
+  const V=interior.size;
+  // 2) 집 안 칸의 모든 면에서 바깥까지 열이 빠져나가는 길 따라가기
+  let F=0,L=0,roofL=0,roofF=0,floorHeat=0,dirtFloor=0,floorF=0;
+  const leaks=[];
+  const part={floor:0,wall:0,window:0,door:0,roof:0}, blockU={}, winFaces=[], winSet=new Set(), doorSet=new Set(), wallRs=[];
+  interior.forEach(k=>{const [x,y,z]=unK(k);
+    for(const d of DIRS){let px=x+d[0],py=y+d[1],pz=z+d[2];
+      if(isInt(px,py,pz))continue;
+      let R=0,path=[],win=null,door=null,ground=false;
+      if(py<0){R=GROUND_R; ground=true; dirtFloor++;}
+      else{
+        while(inLot(px,py,pz)&&solid(px,py,pz)){const id=get(px,py,pz),b=BY_ID[id];
+          R+=b.R; path.push(K(px,py,pz)); if(b.type==='window'&&!win)win={id,k:K(px,py,pz)}; if(b.type==='door')door=K(px,py,pz);
+          px+=d[0];py+=d[1];pz+=d[2];}
+        if(py<0){R+=GROUND_R; ground=true;}
+        else if(inLot(px,py,pz)&&isInt(px,py,pz)) continue;   // 방과 방 사이 벽: 바깥으로 안 빠짐
+      }
+      F++; const U=1/R; L+=U;
+      if(!ground && path.length) leaks.push({c:[px+.5-d[0]*.5,py+.5-d[1]*.5,pz+.5-d[2]*.5],d,U});
+      let cat = d[1]===-1?'floor': win?'window': d[1]===1?'roof': door?'door':'wall';
+      part[cat]+=U;
+      path.forEach(p=>blockU[p]=Math.max(blockU[p]||0,U));
+      if(ground && !path.length) blockU['g'+k]=U;
+      if(d[1]===-1){floorF++; if(path.length&&BY_ID[get(...unK(path[0]))].heat)floorHeat++;}
+      if(d[1]===1){roofL+=U; roofF++;}
+      if(win){winSet.add(win.k); const tr=BY_ID[win.id].tr;
+        const w = d[2]===1?3 : d[2]===-1?0.5 : d[1]===1?2 : 1.5;   // 겨울 햇빛: 남쪽이 가장 많이
+        const sm= d[2]===1?1.5 : d[2]===-1?0.5 : d[1]===1?4 : 2.5; // 여름 햇빛: 지붕창·동서쪽이 뜨거움
+        winFaces.push({k:win.k,south:d[2]===1,w:w*tr,s:sm*tr});}
+      if(door)doorSet.add(door);
+      if(cat==='wall') wallRs.push(R);
+    }});
+  // 3) 차양, 설비, 태양광
+  const shaded=new Set();
+  winSet.forEach(wk=>{const [x,y,z]=unK(wk);
+    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=2;dy++)for(let dz=-1;dz<=1;dz++){if(get(x+dx,y+dy,z+dz)==='awning')shaded.add(wk);}});
+  let sunW=0,sunS=0,southWin=0;
+  winFaces.forEach(f=>{sunW+=f.w; sunS+=f.s*(shaded.has(f.k)?0.4:1); if(f.south)southWin++;});
+  const items={}; let outside=[];
+  let panels=0,greens=0,cap=0,heaterEff=0,lampPow=0,lamps=0,bulbs=0,leds=0,ac=0,hp=false,fans=0,smart=false,plants=0;
+  const types=new Set(); let vac=0;
+  Object.entries(blocks).forEach(([k,id])=>{const b=BY_ID[id]; if(!b)return; types.add(id); if(id==='w_vac')vac++; const [x,y,z]=unK(k);
+    if(b.solar||b.green){let sky=true; for(let yy=y+1;yy<H;yy++) if(solid(x,yy,z)){sky=false;break;} if(sky){if(b.solar)panels++; else greens++;}}
+    if(b.item && id!=='awning' && !b.deco){
+      if(!isInt(x,y,z)){outside.push(b.name); return;}
+      items[id]=(items[id]||0)+1;
+      if(b.heater){heaterEff=Math.max(heaterEff,b.heater); cap+=b.cap;}
+      if(id==='hp')hp=true; if(id==='ac')ac++; if(b.fan)fans++;
+      if(b.lamp){lamps++; lampPow+=b.lamp; if(id==='bulb')bulbs++; else leds++;}
+      if(b.smart)smart=true; if(b.plant)plants++;
+    }});
+  let floorAsHeater=false; cap+=floorHeat*3;
+  if(heaterEff===0&&floorHeat>0){heaterEff=1; floorAsHeater=true;}
+  // 서 있을 수 있는 자리(2칸 높이)와 캐릭터 위치
+  let stand=[]; let cx=0,cz=0; interior.forEach(k=>{const [x,,z]=unK(k); cx+=x; cz+=z;}); if(V){cx/=V; cz/=V;}
+  let maxH=0;
+  interior.forEach(k=>{const [x,y,z]=unK(k);
+    if(isInt(x,y+1,z)&&(y===0||solid(x,y-1,z)||!isInt(x,y-1,z))) stand.push([x,y,z]);
+    if(!isInt(x,y-1,z)){let h=0; while(isInt(x,y+h,z))h++; maxH=Math.max(maxH,h);} });
+  stand.sort((a,b)=>((a[0]-cx)**2+(a[2]-cz)**2)-((b[0]-cx)**2+(b[2]-cz)**2));
+  const charPos=stand[0]||null;
+  // 층 수: 집 안 칸이 있는 높이를 2칸 단위로
+  const ys=new Set(); interior.forEach(k=>ys.add(unK(k)[1]));
+  let floors=0; {let run=0; for(let y=0;y<H;y++){ if(ys.has(y)){run++;} else {if(run>=2)floors++; run=0;} } if(run>=2)floors++;}
+  // 4) 건축비
+  let build=0, decoCost=0; Object.values(blocks).forEach(id=>{const b=BY_ID[id]; if(!b)return; build+=b.cost; if(b.deco)decoCost+=b.cost;});
+  const buildCore=build-decoCost;
+  leaks.sort((a,b)=>b.U-a.U);
+  const r={decoCost,buildCore,V,F,L,part,blockU,leaks:leaks.slice(0,120),interior,build,winCount:winSet.size,southWin,winFaceCount:winFaces.length,shadedCount:shaded.size,
+    doors:doorSet.size,floorHeat,floorF,dirtFloor,roofL,roofF,panels,greens,cap,heaterEff,floorAsHeater,lamps,lampPow,bulbs,leds,ac,hp,fans,smart,plants,
+    outside,vac,charPos,maxH,floors,types:types.size,items,sunW,sunS,
+    wallAvgR: wallRs.length? wallRs.reduce((a,b)=>a+b,0)/wallRs.length : 0};
+  if(V===0){ r.empty=true; return r; }
+  // 5) 에너지(1년)
+  const avgU=L/F; r.avgU=avgU;
+  const heatNeed=Math.max(0, L*30 - sunW*20);
+  const heating = heaterEff>0 ? heatNeed/heaterEff*(smart?0.85:1) : heatNeed;   // 난방기가 없으면 전기난로
+  const floorExtra = (!floorAsHeater&&floorHeat>0)? floorHeat*8 : 0;
+  const darkRoom = r.winFaceCount < Math.max(2, V/14);
+  const lighting = lampPow*30*(darkRoom?2:1);
+  const coolNeed = Math.max(0, sunS*20 + roofL*20 - greens*10);
+  const cooling = hp? coolNeed/4 : ac? coolNeed/2.5 : fans? 15*fans : 0;
+  const solar = panels*60;
+  const use=heating+floorExtra+lighting+cooling, net=use-solar;
+  const yearCost=Math.max(0,Math.round(net*PRICE)), total10=buildCore+yearCost*10;
+  // 6) 온도
+  const shortage = cap>0 ? Math.max(0,V-cap)/V : 1;
+  let wT = heaterEff>0
+    ? 22 - Math.max(0,avgU-0.45)*8 - shortage*10 + Math.min(sunW,20)*0.05 + (floorHeat>=floorF*0.5&&floorHeat>0?1:0)
+    : 6 + Math.min(sunW,30)*0.1 - Math.max(0,avgU-0.5)*3;
+  const roofU = roofF? roofL/roofF : 0;
+  let sBase = 27 + sunS*0.12*(14/Math.max(14,V/3)) + Math.max(0,roofU-0.5)*3 - Math.min(2, greens*0.3);
+  const coolCap = hp||ac;
+  let sT = coolCap? Math.min(sBase, 25.5+Math.max(0,sBase-27)*0.15) : fans? sBase-1.5 : sBase;
+  wT=Math.round(wT*10)/10; sT=Math.round(sT*10)/10;
+  // 7) 점수
+  const cl=v=>Math.max(0,Math.min(100,Math.round(v)));
+  const needLamps=Math.ceil(V/30);
+  const sc={
+    warm: cl(100-(avgU-0.25)*100),
+    save: cl(100-net/45),
+    money: cl(100-(total10-4000)/40 - (build>BUDGET?30+(build-BUDGET)/20:0)),
+    comfy: cl(100-Math.abs(wT-21)*8-Math.max(0,sT-26)*8-(darkRoom?15:0)-(lamps<needLamps?15:0)-(r.doors===0?30:0)-(maxH<2?30:0)-(V<16?(16-V)*2.5:0)+plants*3)
+  };
+  const wgt={grandma:{warm:1,save:1,money:1,comfy:2},coin:{warm:1,save:1,money:2,comfy:1},artist:{warm:1,save:1,money:1,comfy:1.5}}[s.resident||'grandma'];
+  let overall=Math.round((sc.warm*wgt.warm+sc.save*wgt.save+sc.money*wgt.money+sc.comfy*wgt.comfy)/(wgt.warm+wgt.save+wgt.money+wgt.comfy));
+  if(build>BUDGET) overall=Math.min(overall,67);
+  if(r.doors===0||heaterEff===0||maxH<2) overall=Math.min(overall,54);
+  const grade=overall>=90?'S':overall>=80?'A':overall>=68?'B':overall>=55?'C':'D';
+  Object.assign(r,{heatNeed,heating,lighting,cooling,solar,use,net,yearCost,total10,wT,sT,sc,overall,grade,darkRoom,needLamps,shortage});
+  r._blocks=blocks;
+  r.comments=makeComments(s,r);
+  r.badges=makeBadges(r);
+  return r;
+}
+
+function makeComments(s,r){
+  const blocks=r._blocks, interior=r.interior;
+  const c=[]; const bad=(t,tip,p=5)=>c.push({k:'bad',t,tip,p}); const good=(t,tip,p=3)=>c.push({k:'good',t,tip,p});
+  const coldLimit=s.resident==='grandma'?20:18.5;
+  const top=Object.entries(r.part).sort((a,b)=>b[1]-a[1])[0][0];
+  if(r.doors===0) bad('문이 없어요! 저는 어떻게 들어가죠? 😵','벽 한 칸을 문으로 바꿔 주세요.',10);
+  if(r.maxH<2) bad('천장이 너무 낮아서 머리가 닿아요! 일어설 수가 없어요.','집 안 높이가 2칸 이상이어야 해요. 벽을 한 줄 더 쌓아 보세요.',10);
+  if(r.heaterEff===0) bad('난방 장치가 없어서 전기난로로 버텼어요. 춥고 요금도 많이 나왔어요! 🥶','보일러나 히트펌프를 집 안에 놓거나, 바닥 열선을 깔아 보세요.',9);
+  else if(r.shortage>0.25) bad(`집이 넓은데 난방기가 부족해서 구석이 추워요. (난방기가 데우는 칸 ${r.cap} / 집 안 ${r.V}칸)`,'넓은 집일수록 데워야 할 공기가 많아요. 난방기를 더 놓거나 집 크기를 줄여 보세요.',8);
+  if(r.heaterEff>0 && r.wT<coldLimit) bad(`겨울에 실내가 ${r.wT}도밖에 안 돼요. 추워요!`,`열화상 카메라로 보면 '${PARTS[top]}'에서 열이 가장 많이 빠져나가요. 빨간 블록을 찾아보세요.`,8);
+  if(r.outside.length) bad(`${[...new Set(r.outside)].join(', ')}이(가) 집 밖에 있어서 작동하지 않아요!`,'설비는 벽과 지붕으로 둘러싸인 집 안에 놓아야 해요.',7);
+  if(r.winCount>0 && r.winFaceCount > r.F*0.3) bad(`창문이 너무 많아요! 겨울엔 춥고 여름엔 찜통이에요.`,'창문은 벽보다 열이 훨씬 잘 빠져나가요.',7);
+  if(r.darkRoom) bad('창문이 적어서 집이 어두워요. 낮에도 불을 켜야 해서 전기가 더 들어요.','햇빛은 공짜 빛에너지예요! 특히 남쪽 창문은 겨울 햇볕을 많이 받아요.',6);
+  if(r.winCount>=3 && r.southWin===0) bad('남쪽에 창문이 하나도 없어요. 겨울 햇볕을 받지 못해요.','우리나라에서는 해가 남쪽 하늘에 떠요. 남향 창문은 겨울에 집을 따뜻하게 해 줘요. (☀️ 표지판 쪽이 남쪽)',5);
+  if(r.wallAvgR>0 && r.wallAvgR<1.6) bad('벽을 만지면 차가워요. 벽으로 열이 술술 새어 나가요.','벽에 단열재를 쓰거나, 벽돌을 두 겹으로 쌓으면 열저항이 더해져요.',6);
+  if(r.dirtFloor>0) bad('바닥 없이 흙 위에 살고 있어요. 발이 시려요!','바닥 블록을 깔아 주세요. 단열 바닥이면 더 좋아요.',5);
+  if(r.roofF && r.roofL/r.roofF>0.7) bad('따뜻한 공기가 위로 올라가서 지붕으로 다 빠져나가요.','따뜻한 공기는 위로 올라가요. 지붕 단열이 아주 중요해요!',6);
+  if(r.bulbs>0) bad('백열전구가 너무 뜨거워요! 전기가 빛보다 열로 많이 바뀌어요.','LED 전등은 같은 밝기를 내는 데 전기를 훨씬 적게 써요.',4);
+  if(r.lamps<r.needLamps) bad(r.lamps===0?'밤에 켤 전등이 없어요. 깜깜해요!':`집이 넓어서 전등이 부족해요. (필요 ${r.needLamps}개)`,'전등 하나가 약 30칸을 밝혀요.',5);
+  if(r.sT>=29 && !(r.ac||r.hp)) bad(`여름에 실내가 ${r.sT}도! 너무 더워요. 🥵`,'창문 위에 차양을 달거나, 옥상 정원·냉방 장치를 생각해 보세요.',6);
+  else if(r.sunS>=18 && r.shadedCount===0) bad('여름에 창문으로 햇빛이 너무 많이 들어와서 냉방을 많이 해야 해요.','창문 바로 위 바깥에 차양을 달면 여름 햇빛을 막아 줘요.',3);
+  if(r.build>BUDGET) bad(`건축비가 ${r.build}코인! 예산 ${BUDGET}코인을 넘어서 빚을 졌어요. 💸`, r.decoCost>800?`꾸미기에만 ${r.decoCost}코인을 썼어요. 꾸미기와 단열 사이에서 균형을 찾아보세요.`:'꼭 필요한 곳에만 비싼 재료를 써 보세요. 집 크기를 줄이는 것도 방법이에요.',8);
+  if(r.vac>=20) bad('진공 단열벽이 정말 많네요. 따뜻하긴 한데 돈이 너무 많이 들었어요.','진공 단열벽은 유리섬유보다 2배 넘게 비싸요. 벽을 두 겹으로 쌓는 것과 비교해 보세요.',4);
+  if(r.V>=150) bad(`집 안이 ${r.V}칸이나 돼요. 넓어서 좋지만 데우고 식히는 데 에너지가 많이 들어요.`,'집이 커질수록 열이 빠져나가는 겉면도 넓어져요.',4);
+  if(r.V<16 && r.maxH>=2) bad(`집 안이 ${r.V}칸뿐이라 좁아요. 답답해요!`,'',4);
+  if(r.buildCore<2000 && r.yearCost>=500) bad(`짓는 건 싸게 했지만 매년 에너지 요금이 ${r.yearCost}코인이나 나와요!`,'처음에 단열에 돈을 쓰면 해마다 요금을 아낄 수 있어요. 10년 총비용을 비교해 보세요.',6);
+  if(r.heaterEff>0 && r.yearCost>250 && r.build<=BUDGET) bad(`지내기는 괜찮지만 1년 에너지 요금이 ${r.yearCost}코인이에요. 더 아낄 방법은 없을까요?`,'효율 높은 설비, 태양광, 더 좋은 단열을 생각해 보세요. 단, 예산 안에서요!',2);
+  // 좋은 점
+  if(r.net<=0 && r.heaterEff>0) good('와! 만드는 전기가 쓰는 에너지보다 많아요. 제로에너지 하우스예요! 🎉','단열로 에너지를 아끼고, 태양광으로 에너지를 만들었어요.',9);
+  if(r.panels>0) good(`태양광 패널 ${r.panels}개가 햇빛으로 전기를 만들어요! 🔋`,'태양광 패널은 빛에너지를 전기 에너지로 바꿔요.',5);
+  if(r.hp) good('히트펌프 덕분에 적은 전기로 겨울엔 따뜻하고 여름엔 시원해요.','히트펌프는 열을 새로 만들지 않고 바깥에서 옮겨 와서 효율이 높아요.',4);
+  if(r.greens>0) good('옥상 정원이 여름 햇빛을 막아 줘서 시원해요. 🌿','흙과 식물이 지붕을 덮어 열이 들어오는 것을 줄여 줘요.',3);
+  if(r.southWin>0 && r.southWin>=r.winFaceCount*0.5 && !r.darkRoom) good('남쪽 창문으로 겨울 햇볕이 따뜻하게 들어와요. ☀️','남향 창은 겨울에 공짜 난방을 해 주는 셈이에요.',4);
+  if(r.wallAvgR>=2.5) good('벽이 두툼하게 단열돼서 열이 잘 빠져나가지 않아요. 🧱','단열은 한 번 해 두면 매년 에너지를 아껴 줘요.',4);
+  if(r.leds>0&&r.bulbs===0) good('LED 전등이라 전기를 아껴요.','',2);
+  if(r.shadedCount>0) good('차양 덕분에 여름에 햇빛이 덜 들어와서 시원해요.','겨울엔 햇빛을 받고 여름엔 가리는 게 똑똑한 설계예요.',2);
+  if(r.smart) good('스마트 온도조절기가 필요할 때만 난방해 줘요.','쓰지 않는 에너지를 줄이는 것도 에너지 절약이에요.',2);
+  if(r.heaterEff>0&&r.wT>=20&&r.wT<=24) good(`겨울에도 ${r.wT}도! 포근해요.`,'',3);
+  const furn=Object.entries(blocks).filter(([k,id])=>BY_ID[id]&&BY_ID[id].cat==='furn'&&BY_ID[id].item&&interior.has(k)).length;
+  if(furn>=4) good(`가구가 ${furn}개나 있어서 진짜 우리 집 같아요!`,'꾸미기는 에너지와는 상관없지만 살기 좋은 집을 만들어요.',2);
+  if(s.resident==='artist'&&Object.entries(blocks).some(([k,id])=>id==='easel'&&interior.has(k))) good('그림 이젤이 있네요! 여기서 매일 그림을 그릴래요.','',4);
+  if(r.floors>=2) good('계단을 오르내리는 2층 집이라니 신나요!','',2);
+  if(r.yearCost<=150&&r.build<=BUDGET) good(`1년 에너지 요금이 ${r.yearCost}코인밖에 안 나와요!`,'',4);
+  if(s.resident==='coin'){
+    if(r.build<=BUDGET&&r.total10<=5500) good('10년 동안 드는 돈을 따져 보니 아주 알뜰한 집이에요! 💰','',6);
+    else if(r.total10>7000) bad(`10년 동안 총 ${r.total10}코인이나 들어요. 저는 돈 아끼는 게 제일 중요한데…`,'건축비 + 10년 에너지 요금을 함께 줄일 방법을 찾아보세요.',6);
+  }
+  if(s.resident==='artist'){
+    if(r.winCount>=5&&!r.darkRoom) good('햇살이 가득 들어와서 그림 그리기 딱 좋아요! 🎨','',5);
+    else bad('그림을 그리기엔 집이 좀 어두워요. 햇살이 더 들어오면 좋겠어요.','창문을 늘리되, 열이 덜 새는 창을 골라 보세요.',5);
+  }
+  if(s.resident==='grandma'&&r.wT>=21) good('이 정도면 할미 무릎도 안 시리겠구나. 고맙다~','',6);
+  const W={warmfloor:[r.floorHeat>0,'따뜻한 바닥'],sunny:[r.winCount>=5&&!r.darkRoom,'햇살 가득한 집'],solar:[r.panels>0,'전기를 만드는 집'],
+    garden:[r.greens>0,'옥상 정원'],cheapbill:[r.yearCost<=250,'요금이 적은 집'],cool:[r.sT<=27,'시원한 여름'],big:[r.V>=60,'넓은 집'],twofloor:[r.floors>=2,'2층 집']};
+  (s.wishes||[]).forEach(w=>{const [ok,n]=W[w]; if(ok) good(`구상할 때 바랐던 '${n}'이(가) 이루어졌어요! ✨`,'',3); else bad(`처음 구상할 때 '${n}'을(를) 원했는데 아직 아니에요.`,'구상 단계의 계획과 지금 집을 비교해 보세요.',3);});
+  c.sort((a,b)=>a.k===b.k?b.p-a.p:(a.k==='bad'?-1:1));
+  if(!c.some(x=>x.k==='bad')) c.unshift({k:'good',t:'고칠 데가 하나도 없어요! 최고의 에너지 건축가예요! 🏆',tip:'',p:10});
+  return c;
+}
+function makeBadges(r){
+  return [
+    ['☀️ 남향 창문 마스터', r.winFaceCount>=3 && r.southWin>=r.winFaceCount*0.6],
+    ['⚡ 제로에너지 하우스', r.net<=0 && r.heaterEff>0],
+    ['💰 알뜰 건축왕', r.build<=BUDGET && r.total10<=5000],
+    ['🧣 단열 장인', r.avgU<=0.4],
+    ['🏢 2층 건축가', r.floors>=2],
+    ['🌿 옥상 정원사', r.greens>=4],
+    ['🎨 개성 만점 디자이너', r.types>=9]
+  ];
+}
+
+
+/* ======================================================================
+   픽셀 그림 (블록 텍스처 + 아이콘) — 모두 코드로 그립니다
+   ====================================================================== */
+const TILE=16, ATL=16;   // 16×16 칸짜리 텍스처 묶음
+const TL={log:40,logTop:41,leaf:42,snow:43,snowSide:44,flowerR:45,flowerY:46,grass:47,cloud:48,puffR:49,puffO:50,
+  coin:64,house:65,pick:66,brush:67,check:68,lock:69,star:70,thermo:71,bolt:72,heart:73,flake:74,sun:75,camera:76,eye:77,trophy:78,layers:79,ring:80,undo:81,warn:82,smile:83};
+const ICONS={
+  coin:[{k:'#5a3a00',y:'#ffd23f',h:'#fff6b0',o:'#e0a000'},["....kkkk....","..kkyyyykk..",".kyyhhyyyyk.",".kyhyyyyyok.","kyhyyooyyyok","kyhyoyyoyyok","kyyyoyyoyyok","kyyyyooyyyok",".kyyyyyyyok.",".kyyyyyyook.","..kkoooookk.","....kkkk...."]],
+  house:[{k:'#2b2233',r:'#d9534f',w:'#f3e2c0',b:'#6ec6f0',d:'#8b5a2b'},[".....kk.....","....krrk....","...krrrrk...","..krrrrrrk..",".krrrrrrrrk.","kkkkkkkkkkkk",".kwwwwwwwwk.",".kwbbwwddwk.",".kwbbwwddwk.",".kwwwwwddwk.",".kwwwwwddwk.",".kkkkkkkkkk."]],
+  pick:[{k:'#2b2233',g:'#7fe0e6',w:'#a0703a'},["..kkkkkk....",".kggggggkk..","kggkkkkggk..","kgk...kkgk..","kk...kwkkgk.",".....kwk.kk.","....kwk.....","...kwk......","..kwk.......",".kwk........","kwk.........","kk.........."]],
+  brush:[{k:'#2b2233',p:'#ff6b8b',w:'#c8a165',m:'#9e9e9e'},["........kkk.",".......kppk.","......kpppk.",".....kpppk..","....kmmkk...","...kwwk.....","..kwwk......",".kwwk.......","kwwk........","kwk.........","kk..........","............"]],
+  check:[{k:'#1d4d14',g:'#5ad04a'},["..........kk",".........kgk","........kggk","kk.....kggk.","kgk...kggk..","kggk.kggk...",".kggkggk....","..kgggk.....","...kgk......","....k.......","............","............"]],
+  lock:[{k:'#2b2233',y:'#ffc94a',g:'#9e9e9e'},["....kkkk....","...kggggk...","..kgk..kgk..","..kgk..kgk..",".kkkkkkkkkk.",".kyyyyyyyyk.",".kyyykkyyyk.",".kyyykkyyyk.",".kyyyykyyyk.",".kyyyyyyyyk.",".kkkkkkkkkk.","............"]],
+  star:[{k:'#5a3a00',y:'#ffd23f',h:'#fff6b0'},[".....kk.....","....kyyk....","....kyyk....","kkkkkhyykkkk","kyyyhyyyyyyk",".kyyyyyyyyk.","..kyyyyyyk..","..kyyyyyyk..",".kyyyykyyyk.",".kyyk..kyyk.","kyk......kyk","kk........kk"]],
+  thermo:[{k:'#2b2233',w:'#ffffff',r:'#e63946'},[".....kk.....","....kwwk....","....kwwk....","....kwrk....","....kwrk....","....kwrk....","....krrk....","...krrrrk...","..krrrrrrk..","..krrwrrrk..","...krrrrk...","....kkkk...."]],
+  bolt:[{k:'#5a3a00',y:'#ffd23f'},["......kkkkk.",".....kyyyk..","....kyyyk...","...kyyyk....","..kyyyykkk..",".kyyyyyyyk..","..kkkyyyk...","....kyyk....","...kyyk.....","..kyk.......",".kk.........","............"]],
+  heart:[{k:'#5a1020',r:'#ff4d6d',h:'#ffc2cc'},["............",".kkk...kkk..","krrrk.krrrk.","krhrrkrrrrk.","krhrrrrrrrk.","krrrrrrrrrk.",".krrrrrrrk..","..krrrrrk...","...krrrk....","....krk.....",".....k......","............"]],
+  flake:[{k:'#2f6fa8',b:'#bfe6ff'},[".....k......","..k..b..k...","...kbbbk....","..k.kbk.k...","kbbbbbbbbbk.","..k.kbk.k...","...kbbbk....","..k..b..k...",".....k......","............","............","............"]],
+  sun:[{y:'#ffd166',o:'#ffb703',k:'#b36b00'},[".....y......",".y...y...y..","..y.....y...","....kkk.....","...koooook..","yy.kooooko.y","...koooook..","....kkk.....","..y.....y...",".y...y...y..",".....y......","............"]],
+  camera:[{k:'#2b2233',g:'#7a8594',r:'#e63946',y:'#ffd166',b:'#3a86ff'},["............","...kkk......","kkkkkkkkkkk.","kgggggggggk.","kggkkkkgggk.","kgkrryykggk.","kgkrybbkggk.","kggkkkkgggk.","kgggggggggk.","kkkkkkkkkkk.","............","............"]],
+  eye:[{k:'#2b2233',w:'#ffffff',b:'#3a86ff'},["............","............","...kkkkk....","..kwwwwwk...",".kwwkkkwwk..","kwwkbbbkwwk.","kwwkbkbkwwk.","kwwkbbbkwwk.",".kwwkkkwwk..","..kwwwwwk...","...kkkkk....","............"]],
+  trophy:[{k:'#5a3a00',y:'#ffd23f',h:'#fff6b0'},["kkkkkkkkkkk.","kyyyyyyyyyk.","kyhyyyyyyyk.",".kyhyyyyyk..",".kyyyyyyyk..","..kyyyyyk...","...kyyyk....","....kyk.....","....kyk.....","..kkkkkkk...","..kyyyyyk...","..kkkkkkk..."]],
+  layers:[{k:'#2b2233',g:'#6dbb3a',b:'#c0583a',r:'#9e9e9e'},["............","...kkkkkk...","..kggggggk..",".kkkkkkkkkk.","............","...kkkkkk...","..kbbbbbbk..",".kkkkkkkkkk.","............","...kkkkkk...","..krrrrrrk..",".kkkkkkkkkk."]],
+  ring:[{k:'#2b2233',w:'#f6f9fc',b:'#c0583a'},["kkkkkkkkkkkk","kbbbbbbbbbbk","kbkkkkkkkkbk","kbk......kbk","kbk......kbk","kbk......kbk","kbk......kbk","kbk......kbk","kbk......kbk","kbkkkkkkkkbk","kbbbbbbbbbbk","kkkkkkkkkkkk"]],
+  undo:[{k:'#2b2233',g:'#3a86ff'},["............","...k........","..kgk.......",".kggkkkkk...","kgggggggggk.",".kggkkkkkgk.","..kgk....kgk","...k.....kgk","..........kg","....kkkkkkgk","...kgggggggk","....kkkkkkk."]],
+  warn:[{k:'#5a1020',r:'#ff6b6b',w:'#ffffff'},[".....kk.....","....krrk....","....krrk....","...krrrrk...","...krwwrk...","..krrwwrrk..","..krrwwrrk..",".krrrwwrrrk.",".krrrrrrrrk.","krrrrwwrrrrk","krrrrrrrrrrk","kkkkkkkkkkkk"]],
+  smile:[{k:'#2b2233',y:'#ffd23f'},["...kkkkkk...","..kyyyyyyk..",".kyyyyyyyyk.","kyykyyyykyyk","kyykyyyykyyk","kyyyyyyyyyyk","kyyyyyyyyyyk","kykyyyyyykyk","kyykkkkkkyyk",".kyyyyyyyyk.","..kyyyyyyk..","...kkkkkk..."]]
+};
+function makeAtlas(resColor){
+  const cv=document.createElement('canvas'); cv.width=cv.height=TILE*ATL; const g=cv.getContext('2d');
+  let seed=1; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
+  const hex=h=>{h=h.replace('#',''); return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];};
+  const sh=(h,a)=>{const c=hex(h).map(v=>Math.max(0,Math.min(255,Math.round(v*(1+a))))); return `rgb(${c[0]},${c[1]},${c[2]})`;};
+  const P=(x,y,c)=>{g.fillStyle=c; g.fillRect(x,y,1,1);};
+  const R=(x,y,w,h,c)=>{g.fillStyle=c; g.fillRect(x,y,w,h);};
+  const noise=(base,a,x0=0,y0=0,w=16,h=16)=>{for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)P(x,y,sh(base,(rnd()-.5)*a));};
+  const T=(i,fn)=>{g.save(); g.translate((i%ATL)*TILE,Math.floor(i/ATL)*TILE); g.beginPath(); g.rect(0,0,16,16); g.clip(); seed=i*977+31; fn(); g.restore();};
+  const zig=(y,col)=>{for(let x=0;x<16;x++){const yy=y+((x%4)<2?0:1); P(x,yy,col);}};
+  const bevel=(lo,hi)=>{R(0,0,16,1,hi);R(0,0,1,16,hi);R(0,15,16,1,lo);R(15,0,1,16,lo);};
+  const glass=(fw,lines,frame)=>{R(0,0,16,16,frame); bevel('#9aa7b3','#ffffff'); R(fw,fw,16-fw*2,16-fw*2,'#8fd3f4');
+    for(let i=0;i<10;i++){P(fw+2+i,fw+1+i,'#d6f1ff'); if(i<7)P(fw+5+i,fw+1+i,'#c2e9fc');}
+    lines.forEach(l=>{g.strokeStyle='#5a9ec7'; g.lineWidth=1; g.strokeRect(l+.5,l+.5,15-l*2,15-l*2);});};
+  const box=(base,edge)=>{noise(base,.06); R(0,0,16,1,edge);R(0,15,16,1,edge);R(0,0,1,16,edge);R(15,0,1,16,edge);};
+  T(0,()=>{noise('#6dbb3a',.28); for(let i=0;i<14;i++)P(rnd()*16|0,rnd()*16|0,'#5aa22e');});
+  T(1,()=>{noise('#8a5a3b',.3); for(let x=0;x<16;x++){const h=3+(rnd()<.5?1:0)+(rnd()<.2?1:0); for(let y=0;y<h;y++)P(x,y,sh('#6dbb3a',(rnd()-.5)*.25));}});
+  T(2,()=>{noise('#8a5a3b',.32); for(let i=0;i<10;i++)P(rnd()*16|0,rnd()*16|0,'#6e4529');});
+  T(3,()=>{R(0,0,16,16,'#d9cfc3'); for(let r=0;r<4;r++){const off=r%2?4:0; for(let b=-1;b<3;b++){const x0=b*8+off; const base=['#b4492d','#a8432a','#bf5434'][(rnd()*3)|0];
+      for(let y=r*4;y<r*4+3;y++)for(let x=x0;x<x0+7;x++)if(x>=0&&x<16)P(x,y,sh(base,(rnd()-.5)*.18));}}});
+  T(4,()=>{noise('#f6f9fc',.05); for(let i=0;i<14;i++){const x=rnd()*15|0,y=rnd()*15|0; P(x,y,'#d2e2f2'); if(rnd()<.4){P(x+1,y,'#d2e2f2');P(x,y+1,'#e2ecf7');}} bevel('#c9d6e3','#ffffff');});
+  T(5,()=>{noise('#f6c27a',.12); for(let i=0;i<9;i++){let x=rnd()*16|0,y=rnd()*16|0; for(let j=0;j<6;j++){P((x+j)%16,(y+(j>>1))%16,j%2?'#e9a84f':'#fbe0b0');}} bevel('#d99a45','#fde6bf');});
+  T(6,()=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)P(x,y,sh('#c3ced5',(1-(x+y)/30)*.25+(rnd()-.5)*.05));
+      R(0,7,16,1,'#93a5b0');R(7,0,1,16,'#93a5b0'); [[3,3],[11,3],[3,11],[11,11]].forEach(([x,y])=>{P(x,y,'#ffffff');P(x+1,y+1,'#8798a3');});});
+  T(7,()=>glass(1,[],'#e6e6e6')); T(8,()=>glass(2,[2],'#ffffff')); T(9,()=>glass(3,[1,3],'#ffffff'));
+  [7,8,9].forEach(i=>T(i,()=>{R(7,1,2,14,'rgba(255,255,255,.9)');}));
+  T(10,()=>{noise('#a0663f',.14); for(let x=3;x<16;x+=4)R(x,0,1,16,'#7a4b2a'); R(0,0,16,1,'#6a3f22');R(0,15,16,1,'#6a3f22'); R(12,8,2,2,'#ffd166');});
+  T(11,()=>{noise('#2f7a64',.08); g.strokeStyle='#1f5446'; g.strokeRect(.5,.5,15,15); g.strokeRect(3.5,2.5,9,5); g.strokeRect(3.5,9.5,9,4); R(12,8,2,2,'#ffd166'); R(0,0,16,1,'#e9e9e9');});
+  T(12,()=>{noise('#a9afb6',.16); for(let i=0;i<12;i++)P(rnd()*16|0,rnd()*16|0,'#8b9199'); bevel('#8b9199','#c4c9cf');});
+  T(13,()=>{noise('#ead17a',.12); for(let y=3;y<16;y+=5)R(0,y,16,1,'#d4b44f');});
+  T(14,()=>{noise('#a9afb6',.14); zig(3,'#e63946');zig(8,'#e63946');zig(13,'#e63946');});
+  T(15,()=>{noise('#ead17a',.12); zig(3,'#e63946');zig(8,'#e63946');zig(13,'#e63946');});
+  T(16,()=>{noise('#7a3328',.12); for(let r=0;r<4;r++)for(let s=0;s<4;s++){const x0=s*4+(r%2?2:0),y0=r*4; for(let x=0;x<4;x++){P((x0+x)%16,y0,'#a8503f'); P((x0+x)%16,y0+3,'#5e241b');} P((x0+1)%16,y0+1,'#b9604d');}});
+  T(17,()=>{noise('#6d4c41',.12); R(0,0,16,5,'#f2c94c'); for(let x=0;x<16;x++)P(x,(x%3)+1,'#e0b33a'); R(0,5,16,1,'#4e342e');});
+  T(18,()=>{R(0,0,16,16,'#1d3557'); for(let i=0;i<16;i+=4){R(i,0,1,16,'#8fb3d9');R(0,i,16,1,'#8fb3d9');} for(let i=0;i<8;i++)P(2+i,1+i,'#3f71ac'); R(0,0,16,1,'#c0c8d0');R(0,0,1,16,'#c0c8d0');});
+  T(19,()=>{noise('#9aa5b1',.08); R(0,0,16,3,'#1d3557'); R(0,3,16,1,'#c0c8d0');});
+  T(20,()=>{noise('#5cae35',.28); const fl=['#ff6b8b','#ffd166','#ffffff','#b388ff']; for(let i=0;i<9;i++){const x=rnd()*15|0,y=rnd()*15|0; P(x,y,fl[i%4]);}});
+  T(21,()=>{noise('#7b4f33',.3); for(let x=0;x<16;x++){const h=4+(rnd()<.5?1:0); for(let y=0;y<h;y++)P(x,y,sh('#5cae35',(rnd()-.5)*.25));}});
+  T(22,()=>{box('#f1f1f1','#9e9e9e'); R(5,4,6,9,'#e63946'); R(6,6,4,6,'#ff9f1c'); R(7,8,2,4,'#ffd166'); R(3,2,3,1,'#555');});
+  T(23,()=>{box('#f6fff6','#7fb37f'); R(5,5,6,8,'#ff9f1c'); R(7,8,2,4,'#ffd166'); R(10,2,4,3,'#2a9d8f'); P(11,1,'#2a9d8f');});
+  T(24,()=>{box('#cfd8dc','#78909c'); g.fillStyle='#37474f'; g.beginPath(); g.arc(8,8,5.5,0,7); g.fill(); g.strokeStyle='#b0bec5'; g.lineWidth=1.5; g.beginPath(); g.moveTo(8,3);g.lineTo(8,13);g.moveTo(3,8);g.lineTo(13,8);g.stroke(); R(7,7,2,2,'#eceff1');});
+  T(25,()=>{box('#ffffff','#b0bec5'); for(let y=10;y<15;y+=2)R(2,y,12,1,'#b0bec5'); g.strokeStyle='#4cc9f0'; g.lineWidth=1; g.beginPath(); g.moveTo(8,2);g.lineTo(8,8);g.moveTo(5,5);g.lineTo(11,5);g.moveTo(6,3);g.lineTo(10,7);g.moveTo(10,3);g.lineTo(6,7);g.stroke();});
+  T(26,()=>{box('#e8f4ff','#90b4d4'); g.fillStyle='#4a90d9'; for(let a=0;a<3;a++){g.beginPath(); g.ellipse(8+Math.cos(a*2.1)*3,8+Math.sin(a*2.1)*3,3,1.6,a*2.1,0,7); g.fill();} R(7,7,2,2,'#1d3557');});
+  T(27,()=>{box('#3b3b48','#22222b'); g.fillStyle='#ffd84d'; g.beginPath(); g.arc(8,7,4,0,7); g.fill(); R(6,11,4,3,'#9e9e9e'); P(7,6,'#fff7cc'); P(7,5,'#fff7cc');});
+  T(28,()=>{box('#ffffff','#cfd8dc'); R(3,3,10,10,'#fffbe6'); R(4,4,8,8,'#fff3b0'); R(6,6,4,4,'#ffffff');});
+  T(29,()=>{noise('#f6ead2',.04); R(4,10,8,6,'#c8643c'); R(3,10,10,1,'#a84f2c'); g.fillStyle='#3fa34d'; [[8,4,3.5],[5,7,2.5],[11,7,2.5]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill();}); R(7,6,2,5,'#2d7a38');});
+  T(30,()=>{box('#e0e6ea','#90a4ae'); R(3,3,10,7,'#263238'); R(5,5,2,3,'#69f0ae');R(8,5,2,3,'#69f0ae'); R(5,12,6,1,'#90a4ae');});
+  T(31,()=>{for(let x=0;x<16;x++)R(x,0,1,16,Math.floor(x/2)%2?'#ffffff':'#ff7043'); R(0,14,16,2,'rgba(0,0,0,.15)');});
+  const sign=(i,txt)=>T(i,()=>{noise('#c8a165',.1); for(let y=4;y<16;y+=5)R(0,y,16,1,'#a6824c'); g.fillStyle='#3b2a14'; g.font='bold 10px sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt,8,9);});
+  sign(32,'남'); sign(33,'북'); sign(38,'동'); sign(39,'서');
+  T(34,()=>{noise(resColor,.08); R(0,11,16,2,sh(resColor,-.35)); R(7,0,2,11,sh(resColor,.15));});
+  T(35,()=>{noise('#ffdcb8',.05); R(0,0,16,4,sh(resColor,-.3)); R(3,6,3,3,'#2b2d42');R(10,6,3,3,'#2b2d42'); R(4,6,1,1,'#fff');R(11,6,1,1,'#fff'); R(6,11,4,1,'#c0392b'); P(2,10,'#ff9aa8');P(13,10,'#ff9aa8');});
+  T(36,()=>{noise('#a8784a',.12); for(let y=3;y<16;y+=4)R(0,y,16,1,'#86592f');});
+  T(37,()=>{R(0,0,16,16,'#ffe066'); R(2,2,12,12,'#fff3a0'); R(5,5,6,6,'#ffffff');});
+  // 자연물
+  T(TL.log,()=>{noise('#6b4a2b',.18); for(let x=1;x<16;x+=4)R(x,0,1,16,'#4e3520'); for(let i=0;i<6;i++)R(rnd()*16|0,rnd()*16|0,1,2,'#836039');});
+  T(TL.logTop,()=>{R(0,0,16,16,'#6b4a2b'); R(1,1,14,14,'#c49a62'); g.strokeStyle='#9c7442'; [5.5,3.5,1.5].forEach(r=>{g.strokeRect(8-r-.5,8-r-.5,r*2+1,r*2+1);});});
+  T(TL.leaf,()=>{noise('#3f9b35',.35); for(let i=0;i<22;i++){const x=rnd()*16|0,y=rnd()*16|0; g.clearRect(x,y,1,1);} for(let i=0;i<10;i++)P(rnd()*16|0,rnd()*16|0,'#62c24f');});
+  T(TL.snow,()=>{noise('#f4f8fc',.06); for(let i=0;i<10;i++)P(rnd()*16|0,rnd()*16|0,'#dde8f2');});
+  T(TL.snowSide,()=>{noise('#8a5a3b',.3); for(let x=0;x<16;x++){const h=3+(rnd()<.5?1:0)+(rnd()<.3?1:0); for(let y=0;y<h;y++)P(x,y,sh('#f4f8fc',(rnd()-.5)*.06));}});
+  const flower=(i,c)=>T(i,()=>{R(7,7,2,9,'#3f9b35'); R(5,11,2,1,'#3f9b35'); R(9,9,2,1,'#3f9b35'); R(6,3,4,4,c); R(7,2,2,6,c); R(5,4,6,2,c); R(7,4,2,2,'#ffe066');});
+  flower(TL.flowerR,'#ff4d6d'); flower(TL.flowerY,'#ffd23f');
+  T(TL.grass,()=>{for(let i=0;i<9;i++){const x=1+i*1.7|0, h=6+rnd()*8|0; R(x,16-h,1,h,sh('#58b03a',(rnd()-.5)*.3));}});
+  T(TL.cloud,()=>{noise('#ffffff',.03);});
+  T(TL.puffR,()=>{R(0,0,16,16,'#ff4d3d'); R(3,3,10,10,'#ff8a3d'); R(6,6,4,4,'#ffd166');});
+  T(TL.puffO,()=>{R(0,0,16,16,'#ffb703'); R(4,4,8,8,'#ffe08a');});
+  // 꾸미기 텍스처
+  T(84,()=>{noise('#b8864f',.1); for(let y=3;y<16;y+=4)R(0,y,16,1,'#8d6236'); for(let y=0;y<4;y++){R((y*7+3)%16,y*4,1,3,'#8d6236');}});
+  T(85,()=>{noise('#9a9a9a',.18); R(0,7,16,1,'#7c7c7c'); R(7,0,1,7,'#7c7c7c'); R(3,8,1,8,'#7c7c7c'); R(11,8,1,8,'#7c7c7c'); bevel('#7c7c7c','#b8b8b8');});
+  const plaster=(i,c)=>T(i,()=>{noise(c,.05); for(let k=0;k<8;k++)P(rnd()*16|0,rnd()*16|0,sh(c,-.08)); bevel(sh(c,-.15),sh(c,.08));});
+  plaster(86,'#f4f1ea'); plaster(87,'#9fe3cf'); plaster(88,'#ffe28a'); plaster(89,'#ffc2d4');
+  T(90,()=>{noise('#5b8def',.06); R(0,0,16,5,'#ffffff'); R(2,1,5,3,'#f0f0f0'); R(9,1,5,3,'#f0f0f0'); for(let x=0;x<16;x+=4)R(x,7,2,9,'#7aa5f5');});
+  T(91,()=>{noise('#8d6236',.08); R(0,0,16,6,'#5b8def'); R(0,6,16,1,'#6b4423');});
+  T(92,()=>{noise('#e06c5a',.08); for(let y=1;y<16;y+=5)R(0,y,16,1,'#c45646'); R(7,0,1,16,'#c45646');});
+  T(93,()=>{noise('#7a4f2a',.1); for(let y=4;y<16;y+=5)R(0,y,16,1,'#5e3b1e');});
+  T(94,()=>{R(0,0,16,16,'#5e3b1e'); const cs=['#e63946','#3a86ff','#ffd166','#2a9d8f','#8338ec','#fb8500'];
+    [1,6,11].forEach(y=>{let x=1; while(x<15){const w=1+(rnd()*2|0); R(x,y,w,4,cs[(rnd()*6)|0]); x+=w+(rnd()<.2?1:0);} R(0,y+4,16,1,'#7a4f2a');});});
+  T(95,()=>{R(0,0,16,16,'#222'); R(1,1,14,11,'#1d3557'); R(2,2,6,4,'#457b9d'); R(9,6,4,4,'#e9c46a'); R(3,8,4,2,'#2a9d8f'); R(6,13,4,2,'#444');});
+  T(96,()=>{noise('#b5446e',.06); R(1,1,14,14,'#d16d8f'); R(3,3,10,10,'#b5446e'); R(6,6,4,4,'#ffd166'); g.strokeStyle='#ffd166'; g.strokeRect(1.5,1.5,13,13);});
+  T(97,()=>{noise('#d62828',.08); R(2,4,12,2,'#222'); R(12,1,2,6,'#ffd166'); R(0,15,16,1,'#8d1b1b');});
+  T(98,()=>{noise('#b8c0c8',.06); bevel('#8a939c','#e1e6ea');});
+  T(99,()=>{R(0,0,16,16,'#fff6c9'); R(2,2,12,12,'#fffbe6');});
+  T(100,()=>{noise('#9c9488',.12); g.strokeStyle='#7a7266'; [[0,0,8,6],[8,0,8,5],[0,6,6,5],[6,5,10,6],[0,11,9,5],[9,11,7,5]].forEach(([x,y,w,h])=>g.strokeRect(x+.5,y+.5,w-1,h-1));});
+  T(101,()=>{noise('#3a8ee6',.08); for(let i=0;i<6;i++){const x=rnd()*12|0,y=rnd()*15|0; R(x,y,4,1,'#8fd3f4');}});
+  T(103,()=>{R(0,0,16,16,'#8d6236'); R(1,1,14,14,'#fffdf7'); R(3,8,10,5,'#7fd8be'); R(9,3,4,4,'#ffd166'); R(3,4,4,3,'#ff6b8b'); R(5,10,4,2,'#3a86ff');});
+  T(104,()=>{noise('#eef2f5',.04); R(0,6,16,1,'#a7b0b8'); R(12,2,1,3,'#7a838c'); R(12,9,1,4,'#7a838c'); bevel('#a7b0b8','#ffffff');});
+  T(105,()=>{noise('#3a3f45',.06); [[4,4],[11,4],[4,11],[11,11]].forEach(([x,y])=>{g.strokeStyle='#9aa3ab'; g.beginPath(); g.arc(x,y,2.5,0,7); g.stroke(); P(x,y,'#ff6b3d');});});
+  T(106,()=>{R(0,0,16,16,'#f4f1ea'); R(2,2,12,12,'#8fd3f4'); R(3,3,6,2,'#d6f1ff'); P(10,8,'#ffffff');P(6,10,'#ffffff');});
+  T(107,()=>{noise('#ff8a3d',.06); R(0,7,16,1,'#c96320'); R(3,2,3,3,'#3a86ff'); R(9,2,4,3,'#ffd166'); R(6,10,4,4,'#2a9d8f'); bevel('#c96320','#ffb37a');});
+  // 아이콘 (12×12 도트 그림)
+  Object.entries(ICONS).forEach(([name,[pal,rows]])=>T(TL[name],()=>{rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.'&&pal[ch])P(x+2,y+2,pal[ch]);}));}));
+  return cv;
+}
+let ATLAS=null, ATLAS_RES=null; const ICON_CACHE={};
+function ensureAtlas(){ if(ATLAS_RES!==S.resident){ATLAS=makeAtlas(RESIDENTS[S.resident].color); ATLAS_RES=S.resident; for(const k in ICON_CACHE)delete ICON_CACHE[k];} return ATLAS; }
+function tileURL(t){ const key='t'+t; if(ICON_CACHE[key])return ICON_CACHE[key]; const c=document.createElement('canvas'); c.width=c.height=16;
+  c.getContext('2d').drawImage(ensureAtlas(),(t%ATL)*TILE,Math.floor(t/ATL)*TILE,16,16,0,0,16,16); return ICON_CACHE[key]=c.toDataURL(); }
+function blockURL(id){ const key='b'+id; if(ICON_CACHE[key])return ICON_CACHE[key]; const c=document.createElement('canvas'); c.width=c.height=44; drawIcon(c,ensureAtlas(),BY_ID[id]); return ICON_CACHE[key]=c.toDataURL(); }
+const ic=(name,cls='')=>`<img class="px ${cls}" src="${tileURL(TL[name])}" alt="">`;
+const bic=(id,cls='')=>`<img class="px ${cls}" src="${blockURL(id)}" alt="">`;
+const strip=t=>String(t).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu,'').replace(/\s+([!.?])/g,'$1').trim();
+function drawIcon(cv, atlas, b){
+  const g=cv.getContext('2d'); g.imageSmoothingEnabled=false; g.clearRect(0,0,44,44);
+  const src=t=>[(t%ATL)*TILE,Math.floor(t/ATL)*TILE];
+  const top=b.tile, side=b.side!==undefined?b.side:b.tile;
+  const face=(t,m,dark)=>{g.setTransform(...m); const [sx,sy]=src(t); g.drawImage(atlas,sx,sy,16,16,0,0,16,16); if(dark){g.fillStyle=`rgba(0,0,0,${dark})`; g.fillRect(0,0,16,16);} };
+  if(b.shape==='slope'){ // 경사 지붕 아이콘
+    face(side,[1.15,0.575,0,1.25,3.6,12.2],.18);
+    g.setTransform(1,0,0,1,0,0); g.save(); g.beginPath(); g.moveTo(22,21.4); g.lineTo(40.4,12.2); g.lineTo(40.4,32.2); g.lineTo(22,41.4); g.closePath(); g.clip();
+    face(side,[1.15,-0.575,0,1.25,22,21.4],.34); g.restore();
+    face(top,[1.15,-0.575,1.15,1.15,3.6,12.2],0);
+  } else {
+    face(top,[1.15,-0.575,1.15,0.575,3.6,12.2]);
+    face(side,[1.15,0.575,0,1.25,3.6,12.2],.18);
+    face(side,[1.15,-0.575,0,1.25,22,21.4],.34);
+  }
+  g.setTransform(1,0,0,1,0,0);
+}
+// 입주민 도트 초상화 (16×20)
+function portraitURL(key,mood){
+  const k='p'+key+mood; if(ICON_CACHE[k])return ICON_CACHE[k];
+  const c=document.createElement('canvas'); c.width=16; c.height=20; const g=c.getContext('2d');
+  const R=(x,y,w,h,col)=>{g.fillStyle=col; g.fillRect(x,y,w,h);};
+  const col=RESIDENTS[key].color, O='#2b2233', skin=mood==='cold'?'#d9e6ff':mood==='hot'?'#ffc0a8':'#ffd9b8';
+  R(3,13,10,7,O); R(4,14,8,6,col); R(7,14,2,6,'rgba(255,255,255,.35)');            // 몸
+  R(2,3,12,11,O); R(3,4,10,9,skin);                                                  // 얼굴
+  if(key==='grandma'){R(2,1,12,4,O);R(3,2,10,3,'#d6d6d6');R(6,0,4,2,'#d6d6d6');R(6,0,4,1,O);
+    R(4,7,3,3,O);R(9,7,3,3,O);R(5,8,1,1,'#bfe6ff');R(10,8,1,1,'#bfe6ff');R(7,8,2,1,O);}
+  if(key==='coin'){R(1,1,14,4,O);R(2,2,12,2,'#f4b400');R(10,4,5,1,O);R(11,3,3,1,'#f4b400');R(6,1,4,1,'#ffe08a');}
+  if(key==='artist'){R(1,0,12,4,O);R(2,1,10,2,'#6a4c93');R(12,1,2,2,'#6a4c93');R(3,3,9,1,'#5a3d80');}
+  if(key!=='grandma'){R(5,8,2,2,O);R(9,8,2,2,O);R(5,8,1,1,'#fff');R(9,8,1,1,'#fff');}
+  if(mood==='happy'){R(6,11,4,1,O);R(5,10,1,1,O);R(10,10,1,1,O);R(3,10,1,1,'#ff9aa8');R(12,10,1,1,'#ff9aa8');}
+  else if(mood==='cold'){R(5,11,1,1,O);R(6,10,1,1,O);R(7,11,1,1,O);R(8,10,1,1,O);R(9,11,1,1,O);R(10,10,1,1,O);
+    R(3,12,10,2,'#e63946');R(4,12,8,1,'#ff6b6b');R(11,14,2,4,'#e63946'); R(0,4,1,1,'#bfe6ff');R(15,7,1,1,'#bfe6ff');R(14,2,1,1,'#fff');}
+  else if(mood==='hot'){R(6,10,4,1,O);R(5,11,1,1,O);R(10,11,1,1,O);R(13,5,1,2,'#4cc9f0');R(1,7,1,2,'#4cc9f0');R(3,10,2,1,'#ff6b6b');R(11,10,2,1,'#ff6b6b');}
+  else {R(6,11,4,1,O);}
+  return ICON_CACHE[k]=c.toDataURL();
+}
+const portrait=(key,mood,cls='')=>`<img class="portrait ${cls}" src="${portraitURL(key,mood)}" alt="${RESIDENTS[key].name}">`;
+
+/* ======================================================================
+   작은 3D 엔진 (WebGL1) — 그림자·구석 음영·애니메이션·파티클
+   ====================================================================== */
+const M4={
+  persp(f,a,n,fa){const t=1/Math.tan(f/2),nf=1/(n-fa); return [t/a,0,0,0, 0,t,0,0, 0,0,(fa+n)*nf,-1, 0,0,2*fa*n*nf,0];},
+  look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]]; let l=Math.hypot(...z); z=z.map(v=>v/l);
+    let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]]; l=Math.hypot(...x); x=x.map(v=>v/l);
+    const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+    return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1];},
+  mul(a,b){const o=new Array(16); for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0; for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k]; o[i*4+j]=s;} return o;},
+  inv(a){const o=new Array(16);
+    const b00=a[0]*a[5]-a[1]*a[4],b01=a[0]*a[6]-a[2]*a[4],b02=a[0]*a[7]-a[3]*a[4],b03=a[1]*a[6]-a[2]*a[5],b04=a[1]*a[7]-a[3]*a[5],b05=a[2]*a[7]-a[3]*a[6],
+          b06=a[8]*a[13]-a[9]*a[12],b07=a[8]*a[14]-a[10]*a[12],b08=a[8]*a[15]-a[11]*a[12],b09=a[9]*a[14]-a[10]*a[13],b10=a[9]*a[15]-a[11]*a[13],b11=a[10]*a[15]-a[11]*a[14];
+    const d=1/(b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06);
+    o[0]=(a[5]*b11-a[6]*b10+a[7]*b09)*d; o[1]=(a[2]*b10-a[1]*b11-a[3]*b09)*d; o[2]=(a[13]*b05-a[14]*b04+a[15]*b03)*d; o[3]=(a[10]*b04-a[9]*b05-a[11]*b03)*d;
+    o[4]=(a[6]*b08-a[4]*b11-a[7]*b07)*d; o[5]=(a[0]*b11-a[2]*b08+a[3]*b07)*d; o[6]=(a[14]*b02-a[12]*b05-a[15]*b01)*d; o[7]=(a[8]*b05-a[10]*b02+a[11]*b01)*d;
+    o[8]=(a[4]*b10-a[5]*b08+a[7]*b06)*d; o[9]=(a[1]*b08-a[0]*b10-a[3]*b06)*d; o[10]=(a[12]*b04-a[13]*b02+a[15]*b00)*d; o[11]=(a[9]*b02-a[8]*b04-a[11]*b00)*d;
+    o[12]=(a[5]*b07-a[4]*b09-a[6]*b06)*d; o[13]=(a[0]*b09-a[1]*b07+a[2]*b06)*d; o[14]=(a[13]*b01-a[12]*b03-a[14]*b00)*d; o[15]=(a[8]*b03-a[9]*b01+a[10]*b00)*d; return o;}
+};
+const FACES=[
+  {d:[1,0,0], l:.80, c:[[1,0,1],[1,0,0],[1,1,0],[1,1,1]]},
+  {d:[-1,0,0],l:.72, c:[[0,0,0],[0,0,1],[0,1,1],[0,1,0]]},
+  {d:[0,1,0], l:1.0, c:[[0,1,1],[1,1,1],[1,1,0],[0,1,0]]},
+  {d:[0,-1,0],l:.52, c:[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]},
+  {d:[0,0,1], l:.92, c:[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]},
+  {d:[0,0,-1],l:.62, c:[[1,0,0],[0,0,0],[0,1,0],[1,1,0]]}
+];
+const SUN=(()=>{const v=[0.35,1,0.8]; const l=Math.hypot(...v); return v.map(x=>x/l);})();
+const AO=[0.5,0.68,0.84,1];
+const MARGIN=5;
+function heatColor(U){
+  const t=Math.max(0,Math.min(1,(U-0.15)/1.1));
+  const st=[[0,[40,90,230]],[.3,[60,200,220]],[.55,[255,220,60]],[.8,[255,130,40]],[1,[230,30,40]]];
+  for(let i=1;i<st.length;i++){if(t<=st[i][0]){const [t0,c0]=st[i-1],[t1,c1]=st[i],f=(t-t0)/(t1-t0); return c0.map((v,j)=>(v+(c1[j]-v)*f)/255);}}
+  return [.9,.12,.15];
+}
+const easeBack=t=>{const c1=1.9,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+// 경사 지붕: r=0이면 북쪽(-z)이 높음, 시계 방향으로 90°씩
+function wedgePts(r){
+  const rot=([x,y,z])=>{let dx=x-.5,dz=z-.5; for(let i=0;i<r;i++){const t=dx; dx=-dz; dz=t;} return [dx+.5,y,dz+.5];};
+  const q=pts=>pts.map(rot);
+  return {
+    slope:q([[0,0,1],[1,0,1],[1,1,0],[0,1,0]]),
+    back:q([[1,0,0],[0,0,0],[0,1,0],[1,1,0]]),
+    bottom:q([[0,0,0],[1,0,0],[1,0,1],[0,0,1]]),
+    sideA:q([[0,0,0],[0,0,1],[0,1,0],[0,1,0]]),
+    sideB:q([[1,0,1],[1,0,0],[1,1,0],[1,1,0]])
+  };
+}
+
+// 가구·소품 모양: [최소, 최대, 윗면 타일, 옆면 타일, 밝기]
+const SHAPES={
+  path:[[[0,0,0],[1,.06,1]]], carpet:[[[0,0,0],[1,.05,1]]], pond:[[[0,0,0],[1,.08,1]]],
+  flowerbed:[[[0,0,0],[1,.28,1],20,21]], bush:[[[.12,0,.12],[.88,.72,.88]]],
+  fence:[[[.42,0,.42],[.58,.95,.58]],[[0,.6,.44],[1,.72,.56]],[[0,.25,.44],[1,.37,.56]]],
+  lamppost:[[[.44,0,.44],[.56,.85,.56],98,98],[[.3,.85,.3],[.7,1,.7],99,99,1.4]],
+  mailbox:[[[.44,0,.44],[.56,.55,.56],84,84],[[.28,.55,.25],[.72,.85,.75],97,97]],
+  bench:[[[.05,.3,.25],[.95,.4,.75]],[[.05,.4,.68],[.95,.75,.75]],[[.1,0,.3],[.2,.3,.7]],[[.8,0,.3],[.9,.3,.7]]],
+  bed:[[[.05,0,.05],[.95,.4,.95],90,91],[[.15,.4,.1],[.85,.52,.35],86,86]],
+  sofa:[[[.05,0,.2],[.95,.38,.9]],[[.05,.38,.72],[.95,.8,.9]],[[.05,.38,.2],[.17,.6,.72]],[[.83,.38,.2],[.95,.6,.72]]],
+  table:[[[.05,.6,.05],[.95,.7,.95]],[[.1,0,.1],[.2,.6,.2]],[[.8,0,.1],[.9,.6,.2]],[[.1,0,.8],[.2,.6,.9]],[[.8,0,.8],[.9,.6,.9]]],
+  chair:[[[.25,.38,.25],[.75,.46,.75]],[[.25,.46,.67],[.75,.92,.75]],[[.27,0,.27],[.35,.38,.35]],[[.65,0,.27],[.73,.38,.35]],[[.27,0,.65],[.35,.38,.73]],[[.65,0,.65],[.73,.38,.73]]],
+  bookshelf:[[[.05,0,.55],[.95,1,.95],93,94]],
+  tv:[[[.3,0,.4],[.7,.22,.6],93,93],[[.08,.22,.45],[.92,.82,.55],95,95]],
+  easel:[[[.2,0,.55],[.28,.95,.62],84,84],[[.72,0,.55],[.8,.95,.62],84,84],[[.15,.35,.45],[.85,.9,.53],103,103]],
+  fridge:[[[.1,0,.15],[.9,1,.85],98,104]], stove:[[[.08,0,.12],[.92,.7,.88],105,98]],
+  bathtub:[[[.03,0,.12],[.97,.5,.88],106,86]], toy:[[[.2,0,.2],[.8,.5,.8]]]
+};
+function rotBox(mn,mx,r){ let a=[mn[0],mn[2]], b=[mx[0],mx[2]];
+  for(let i=0;i<r;i++){ const c1=[1-a[1],a[0]], c2=[1-b[1],b[0]]; a=[Math.min(c1[0],c2[0]),Math.min(c1[1],c2[1])]; b=[Math.max(c1[0],c2[0]),Math.max(c1[1],c2[1])]; }
+  return [[a[0],mn[1],a[1]],[b[0],mx[1],b[1]]]; }
+
+class Engine{
+  constructor(canvas){
+    this.cv=canvas; const gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:true});
+    if(!gl) throw new Error('nogl');
+    const sh=(t,src)=>{const s=gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)); return s;};
+    const prog=(vs,fs)=>{const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(p); return p;};
+    this.p=prog(`attribute vec3 p;attribute vec2 uv;attribute float l;attribute vec3 t;uniform mat4 m;uniform vec3 eye;
+      varying vec2 vu;varying float vl;varying vec3 vt;varying float vd;
+      void main(){gl_Position=m*vec4(p,1.);vu=uv;vl=l;vt=t;vd=distance(p,eye);}`,
+      `precision mediump float;uniform sampler2D tex;uniform float th;uniform vec3 sky;uniform vec3 tone;varying vec2 vu;varying float vl;varying vec3 vt;varying float vd;
+      void main(){vec4 c=texture2D(tex,vu);if(c.a<.5)discard;vec3 col=c.rgb*vl*tone;
+        if(vt.r>=0.){col=mix(col,c.rgb*0.3+vt*0.75,th);} else if(th>.5){col=vec3(dot(col,vec3(.3,.59,.11)))*.55+vec3(.02,.03,.08);}
+        float f=clamp((vd-38.)/50.,0.,.6);gl_FragColor=vec4(mix(col,sky,f),1.);}`);
+    this.lp=prog(`attribute vec3 p;uniform mat4 m;void main(){gl_Position=m*vec4(p,1.);}`,`precision mediump float;uniform vec4 c;void main(){gl_FragColor=c;}`);
+    this.buf=gl.createBuffer(); this.dbuf=gl.createBuffer(); this.lbuf=gl.createBuffer(); this.count=0; this.dcount=0; this.lineCount=0;
+    this.tex=gl.createTexture();
+    this.yaw=0.62; this.pitch=0.6; this.dist=19; this.target=[N/2,2,N/2];
+    this.blocks={}; this.rot={}; this.cut=H; this.thermal=false; this.season=null; this.blockU={}; this.char=null; this.emit=null; this.intro=null;
+    this.anim=new Map(); this.parts=[]; this.dirty=true; this.needMain=false; this.last=performance.now();
+    this.makeDeco();
+    this.loop=(now)=>{ if(this.dead)return;
+      const active=this.anim.size||this.parts.length||this.char||this.emit||this.intro;
+      if(this.needMain){this.needMain=false; this.rebuild();}
+      if(this.dirty||active){this.frame(now); this.draw(); this.dirty=false;}
+      requestAnimationFrame(this.loop); };
+    requestAnimationFrame(this.loop);
+  }
+  makeDeco(){ // 땅 둘레 나무·꽃·구름
+    this.deco=new Map(); this.flowers=[];
+    const trees=[[-3,-3],[4,-4],[N-3,-4],[N+2,-1],[-4,5],[-3,N-2],[N+3,5]];
+    trees.forEach(([x,z],i)=>{const h=3+(i%2);
+      for(let y=0;y<h;y++)this.deco.set(K(x,y,z),'log');
+      for(let y=h-1;y<=h+1;y++)for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+        if(y===h+1&&Math.abs(dx)+Math.abs(dz)>1)continue; const k=K(x+dx,y,z+dz); if(!this.deco.has(k))this.deco.set(k,'leaf');}});
+    let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
+    for(let i=0;i<70;i++){const x=Math.floor(rnd()*(N+MARGIN*2))-MARGIN, z=Math.floor(rnd()*(N+MARGIN*2))-MARGIN;
+      if(x>=-1&&x<=N&&z>=-1&&z<=N)continue; if(this.deco.has(K(x,0,z)))continue; this.flowers.push([x,z,[TL.flowerR,TL.flowerY,TL.grass,TL.grass][i%4]]);}
+  }
+  setAtlas(cv){const gl=this.gl; gl.bindTexture(gl.TEXTURE_2D,this.tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); this.dirty=true;}
+  // 사각형 하나 넣기 (꼭짓점 4개, 밝기 4개)
+  quad(v,P,tile,L,tint){
+    const e=0.4/(TILE*ATL), tx=(tile%ATL)/ATL, ty=Math.floor(tile/ATL)/ATL, u0=tx+e, u1=tx+1/ATL-e, vt=ty+e, vb=ty+1/ATL-e;
+    const uv=[[u0,vb],[u1,vb],[u1,vt],[u0,vt]]; const t=tint||[-1,-1,-1];
+    const Ls=Array.isArray(L)?L:[L,L,L,L];
+    const order=(Ls[0]+Ls[2]<Ls[1]+Ls[3])?[0,1,3,1,2,3]:[0,1,2,0,2,3];
+    for(const i of order) v.push(P[i][0],P[i][1],P[i][2],uv[i][0],uv[i][1],Ls[i],t[0],t[1],t[2]);
+  }
+  box(v,mn,mx,tiles,light,tint){ FACES.forEach((f,fi)=>{const P=f.c.map(c=>[c[0]?mx[0]:mn[0],c[1]?mx[1]:mn[1],c[2]?mx[2]:mn[2]]);
+    const t=typeof tiles==='number'?tiles:tiles(fi); this.quad(v,P,t,(light??1)*f.l,tint);}); }
+  rebuild(){
+    const v=[], B=this.blocks, cut=this.cut, winter=this.season==='winter'&&!this.thermal;
+    const bid=(x,y,z)=> (y>=0&&y<cut)? B[K(x,y,z)] : null;
+    const cubeAt=(x,y,z)=>{ if(y<0) return y>=-2&&x>=-MARGIN&&x<N+MARGIN&&z>=-MARGIN&&z<N+MARGIN;
+      const id=bid(x,y,z); if(id) return isCube(id)&&!this.anim.has(K(x,y,z)); return this.deco.get(K(x,y,z))==='log'; };
+    const blockerAt=(x,y,z)=>{ if(y<0)return false; const id=bid(x,y,z); if(id&&isSolidId(id))return true; return this.deco.has(K(x,y,z)); };
+    const skyOpen=(x,y,z)=>{for(let yy=y+1;yy<Math.min(cut,H);yy++){const id=B[K(x,yy,z)]; if(id&&isSolidId(id))return false;} return true;};
+    const shadow=(cx,cy,cz)=>{ for(let t=0.45;t<18;t+=0.5){const x=Math.floor(cx+SUN[0]*t),y=Math.floor(cy+SUN[1]*t),z=Math.floor(cz+SUN[2]*t);
+      if(y>=H+6)break; if(blockerAt(x,y,z))return 0.6;} return 1; };
+    const faceLights=(x,y,z,f)=>{ // 구석 음영(AO) + 그림자
+      const n=f.d, lx=x+n[0],ly=y+n[1],lz=z+n[2];
+      const dot=n[0]*SUN[0]+n[1]*SUN[1]+n[2]*SUN[2];
+      const sh = dot>0.05 ? shadow(x+.5+n[0]*.52, y+.5+n[1]*.52, z+.5+n[2]*.52) : 1;
+      const ax=[0,1,2].filter(i=>n[i]===0);
+      return f.c.map(c=>{const s1=c[ax[0]]?1:-1, s2=c[ax[1]]?1:-1;
+        const o1=[lx,ly,lz], o2=[lx,ly,lz], o3=[lx,ly,lz]; o1[ax[0]]+=s1; o2[ax[1]]+=s2; o3[ax[0]]+=s1; o3[ax[1]]+=s2;
+        const a=cubeAt(...o1)?1:0, b=cubeAt(...o2)?1:0, cc=cubeAt(...o3)?1:0;
+        const ao=(a&&b)?0:3-(a+b+cc); return f.l*AO[ao]*sh;});
+    };
+    const P=(f,x,y,z,mn=[0,0,0],mx=[1,1,1])=>f.c.map(c=>[x+(c[0]?mx[0]:mn[0]),y+(c[1]?mx[1]:mn[1]),z+(c[2]?mx[2]:mn[2])]);
+    // 땅
+    for(let y=-2;y<0;y++)for(let z=-MARGIN;z<N+MARGIN;z++)for(let x=-MARGIN;x<N+MARGIN;x++){
+      FACES.forEach((f,fi)=>{ if(cubeAt(x+f.d[0],y+f.d[1],z+f.d[2]))return;
+        let tile = y===-1 ? (fi===2?(winter?TL.snow:0):(winter?TL.snowSide:1)) : 2;
+        let tint=null; if(this.thermal&&fi===2&&y===-1){const u=this.blockU['g'+K(x,0,z)]; if(u)tint=heatColor(u);}
+        let L=faceLights(x,y,z,f); if(y===-1&&fi===2&&x>=0&&x<N&&z>=0&&z<N&&!this.thermal) L=L.map(l=>l*1.05);
+        this.quad(v,P(f,x,y,z),tile,L,tint);});
+    }
+    // 꾸미기
+    this.deco.forEach((type,k)=>{const [x,y,z]=unK(k);
+      FACES.forEach((f,fi)=>{const nk=K(x+f.d[0],y+f.d[1],z+f.d[2]); const nt=this.deco.get(nk);
+        if(type==='log'&&(nt==='log'||nt==='leaf'&&false))return; if(type==='leaf'&&nt)return; if(y+f.d[1]<0)return;
+        const tile = type==='log' ? (fi===2||fi===3?TL.logTop:TL.log) : (winter&&fi===2?TL.snow:TL.leaf);
+        this.quad(v,P(f,x,y,z),tile,this.thermal?f.l*.6:faceLights(x,y,z,f),null);});});
+    if(!winter) this.flowers.forEach(([x,z,t])=>{const a=[[x+.15,0,z+.15],[x+.85,0,z+.85],[x+.85,.85,z+.85],[x+.15,.85,z+.15]], b=[[x+.85,0,z+.15],[x+.15,0,z+.85],[x+.15,.85,z+.85],[x+.85,.85,z+.15]];
+      const l=shadow(x+.5,.4,z+.5)*0.95; this.quad(v,a,t,l,null); this.quad(v,b,t,l,null);});
+    // 블록
+    for(const k in B){const id=B[k], b=BY_ID[id]; if(!b||this.anim.has(k))continue; const [x,y,z]=unK(k); if(y>=cut)continue;
+      let tint=null; if(this.thermal&&!b.item){const u=this.blockU[k]; tint=u?heatColor(u):null;}
+      if(b.item){ this.itemGeo(v,b,x,y,z,1,this.rot[k]||0); continue; }
+      if(b.shape==='slope'){ this.wedgeGeo(v,b,x,y,z,this.rot[k]||0,tint,winter&&skyOpen(x,y,z),1); continue; }
+      FACES.forEach((f,fi)=>{ if(cubeAt(x+f.d[0],y+f.d[1],z+f.d[2]))return;
+        let tile=(b.side!==undefined&&fi!==2)?b.side:b.tile;
+        if(winter&&fi===2&&skyOpen(x,y,z)&&!b.solar) tile=TL.snow;
+        this.quad(v,P(f,x,y,z),tile,faceLights(x,y,z,f),tint);});
+    }
+    // 방위 표지판
+    [[N/2-.5,N+0.7,32],[N/2-.5,-1.7,33],[N+0.7,N/2-.5,38],[-1.7,N/2-.5,39]].forEach(([sx,sz,t],i)=>{const w=i<2?[1.2,.8,.12]:[.12,.8,1.2];
+      this.box(v,[sx+.5-w[0]/2,.55,sz+.5-w[2]/2],[sx+.5+w[0]/2,1.35,sz+.5+w[2]/2],fi=>(fi===2||fi===3)?36:t,1.05);
+      this.box(v,[sx+.45,0,sz+.45],[sx+.55,.6,sz+.55],36,1);});
+    // 해와 구름
+    if(!this.thermal){ this.box(v,[N/2-1.5,16,N+18],[N/2+1.5,19,N+21],37,1.25);
+      [[-6,21,2,6,3],[N+2,23,N-3,5,4],[3,22,-8,7,3],[N-2,24,N+10,6,3]].forEach(([x,y,z,w,d])=>this.box(v,[x,y,z],[x+w,y+1,z+d],TL.cloud,winter?0.95:1.1)); }
+    const gl=this.gl; gl.bindBuffer(gl.ARRAY_BUFFER,this.buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+    this.count=v.length/9; this.dirty=true;
+  }
+  itemGeo(v,b,x,y,z,s,r=0){
+    let parts=SHAPES[b.id];
+    if(!parts){ let mn=[.15,0,.15], mx=[.85,.75,.85];
+      if(b.shape==='plant'){mn=[.25,0,.25]; mx=[.75,.7,.75];}
+      if(b.shape==='awning'){mn=[0,.82,0]; mx=[1,.95,1];}
+      parts=[[mn,mx]]; }
+    parts.forEach(([mn0,mx0,top,side,light])=>{
+      const [mn,mx]=rotBox(mn0,mx0,r);
+      const c=[.5,0,.5]; const sc=p=>p.map((q,i)=>c[i]+(q-c[i])*s);
+      const a=sc(mn), bb=sc(mx), tp=top??b.tile, sd=side??(b.side??tp);
+      this.box(v,[x+a[0],y+a[1],z+a[2]],[x+bb[0],y+bb[1],z+bb[2]],fi=>fi===2?tp:sd,light||1,null);
+    });
+  }
+  wedgeGeo(v,b,x,y,z,r,tint,snowy,s){
+    const w=wedgePts(r); const sc=p=>[x+.5+(p[0]-.5)*s, y+p[1]*s, z+.5+(p[2]-.5)*s];
+    const side=b.side!==undefined?b.side:b.tile;
+    this.quad(v,w.slope.map(sc),snowy?TL.snow:b.tile,.96,tint);
+    this.quad(v,w.back.map(sc),side,.7,tint);
+    this.quad(v,w.bottom.map(sc),side,.5,tint);
+    this.quad(v,w.sideA.map(sc),side,.78,tint);
+    this.quad(v,w.sideB.map(sc),side,.78,tint);
+  }
+  // 매 프레임: 블록 튀어나오기, 파편, 열 입자, 캐릭터
+  frame(now){
+    const dt=Math.min(0.05,(now-this.last)/1000); this.last=now; const v=[];
+    if(this.intro){const t=Math.min(1,(now-this.intro.t0)/1800), e=1-Math.pow(1-t,3), a=this.intro;
+      this.yaw=a.y0+(a.y1-a.y0)*e; this.dist=a.d0+(a.d1-a.d0)*e; this.pitch=a.p0+(a.p1-a.p0)*e; if(t>=1)this.intro=null;}
+    for(const [k,t0] of this.anim){const id=this.blocks[k], b=BY_ID[id]; if(!b){this.anim.delete(k);continue;}
+      const t=(now-t0)/230; if(t<0)continue; if(t>=1){this.anim.delete(k); this.needMain=true; continue;}
+      const s=Math.max(0.05,easeBack(t)), [x,y,z]=unK(k); if(y>=this.cut)continue;
+      if(b.item) this.itemGeo(v,b,x,y,z,s,this.rot[k]||0);
+      else if(b.shape==='slope') this.wedgeGeo(v,b,x,y,z,this.rot[k]||0,null,false,s);
+      else { const c=[x+.5,y+.5,z+.5], h=s/2; this.box(v,[c[0]-h,c[1]-h,c[2]-h],[c[0]+h,c[1]+h,c[2]+h],fi=>(b.side!==undefined&&fi!==2)?b.side:b.tile,1.08,null); }
+    }
+    // 열 입자 뿜기
+    if(this.emit && this.emit.leaks.length){ const E=this.emit; E.acc=(E.acc||0)+dt*E.rate;
+      while(E.acc>=1){E.acc--; const L=E.pick(); const d=L.d, ax=[0,1,2].filter(i=>d[i]===0);
+        const p=L.c.slice(); ax.forEach(i=>p[i]+=(Math.random()-.5)*.8);
+        if(E.mode==='out'){ this.parts.push({p:p.map((q,i)=>q+d[i]*.08),v:[d[0]*1.1,d[1]*1.1+.35,d[2]*1.1],life:1.3,max:1.3,tile:L.U>0.9?TL.puffR:TL.puffO,size:.18+Math.min(.14,L.U*.08),g:.6,fade:true,tint:L.U>0.9?[1,.22,.15]:[1,.55,.12]}); }
+        else { this.parts.push({p:p.map((q,i)=>q+d[i]*1.7),v:[-d[0]*1.15,-d[1]*1.15,-d[2]*1.15],life:1.4,max:1.4,tile:TL.puffO,size:.16,g:0,fade:true,tint:[1,.6,.1]}); } } }
+    // 입자 움직이기
+    this.parts=this.parts.filter(q=>{q.life-=dt; if(q.life<=0)return false; q.v[1]+= q.fade ? q.g*dt : -14*q.g*dt; if(q.fade){q.v[0]*=1-dt*.6; q.v[2]*=1-dt*.6;}
+      q.p[0]+=q.v[0]*dt; q.p[1]+=q.v[1]*dt; q.p[2]+=q.v[2]*dt; if(!q.fade&&q.p[1]<0){q.p[1]=0; q.v[1]*=-.3; q.v[0]*=.6; q.v[2]*=.6;}
+      const s=q.size*(q.fade?Math.min(1,q.life/q.max*1.6):1); const c=q.p;
+      this.box(v,[c[0]-s,c[1]-s,c[2]-s],[c[0]+s,c[1]+s,c[2]+s],q.tile,q.fade?1.25:1,q.tint||null); return true;});
+    // 캐릭터
+    if(this.char && this.char.p[1]<this.cut){ const [x,y,z]=this.char.p, t=now/1000, m=this.char.mood;
+      const bob = m==='happy'? Math.abs(Math.sin(t*4))*.14 : 0, shake = m==='cold'? Math.sin(t*55)*.035 : 0, sway = m==='hot'? Math.sin(t*2)*.04:0;
+      const ox=x+shake+sway, oy=y+bob;
+      this.box(v,[ox+.3,oy+.05,z+.38],[ox+.48,oy+.42,z+.62],34,1); this.box(v,[ox+.52,oy+.05,z+.38],[ox+.7,oy+.42,z+.62],34,1); // 다리
+      this.box(v,[ox+.25,oy+.42,z+.33],[ox+.75,oy+.95,z+.67],34,1);                                                         // 몸
+      const arm = m==='happy'? Math.sin(t*8)*.18 : 0;
+      this.box(v,[ox+.12,oy+.5+arm,z+.4],[ox+.25,oy+.92+arm,z+.6],34,1); this.box(v,[ox+.75,oy+.5-arm,z+.4],[ox+.88,oy+.92-arm,z+.6],34,1);
+      this.box(v,[ox+.2,oy+.95,z+.25],[ox+.8,oy+1.5,z+.75],35,1);                                                            // 머리
+    }
+    const gl=this.gl; gl.bindBuffer(gl.ARRAY_BUFFER,this.dbuf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.DYNAMIC_DRAW); this.dcount=v.length/9;
+  }
+  popIn(keys,origin){ const now=performance.now(); keys.forEach(k=>{let d=0; if(origin){const p=unK(k); d=Math.hypot(p[0]-origin[0],p[1]-origin[1],p[2]-origin[2]);} this.anim.set(k,now+Math.min(450,d*28));}); }
+  burst(k,id){ const b=BY_ID[id]; if(!b)return; const [x,y,z]=unK(k);
+    for(let i=0;i<14;i++) this.parts.push({p:[x+.2+Math.random()*.6,y+.2+Math.random()*.6,z+.2+Math.random()*.6],v:[(Math.random()-.5)*4,Math.random()*4+1,(Math.random()-.5)*4],life:.7+Math.random()*.3,max:1,tile:b.tile,size:.08,g:1,fade:false}); }
+  setLines(boxes){
+    const v=[]; boxes.forEach(({min,max})=>{const a=min.map(x=>x-.02),b=max.map(x=>x+.02);
+      const c=[[a[0],a[1],a[2]],[b[0],a[1],a[2]],[b[0],a[1],b[2]],[a[0],a[1],b[2]],[a[0],b[1],a[2]],[b[0],b[1],a[2]],[b[0],b[1],b[2]],[a[0],b[1],b[2]]];
+      [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>v.push(...c[i],...c[j]));});
+    const y=.015; [[0,0,N,0],[N,0,N,N],[N,N,0,N],[0,N,0,0]].forEach(([x1,z1,x2,z2])=>v.push(x1,y,z1,x2,y,z2));
+    this.lineCount=v.length/3; const gl=this.gl; gl.bindBuffer(gl.ARRAY_BUFFER,this.lbuf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.DYNAMIC_DRAW); this.dirty=true;
+  }
+  eye(){const c=Math.cos(this.pitch); return [this.target[0]+this.dist*Math.sin(this.yaw)*c, this.target[1]+this.dist*Math.sin(this.pitch), this.target[2]+this.dist*Math.cos(this.yaw)*c];}
+  matrix(){const w=this.cv.clientWidth||1,h=this.cv.clientHeight||1; return M4.mul(M4.persp(0.9,w/h,0.3,220),M4.look(this.eye(),this.target,[0,1,0]));}
+  draw(){
+    const gl=this.gl, cv=this.cv, dpr=Math.min(2,window.devicePixelRatio||1);
+    const w=Math.round(cv.clientWidth*dpr), h=Math.round(cv.clientHeight*dpr); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+    gl.viewport(0,0,w,h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+    const m=new Float32Array(this.matrix()), e=this.eye();
+    gl.useProgram(this.p);
+    gl.uniformMatrix4fv(gl.getUniformLocation(this.p,'m'),false,m);
+    gl.uniform3fv(gl.getUniformLocation(this.p,'eye'),e);
+    const sky=this.thermal?[.1,.12,.22]:this.season==='winter'?[.82,.87,.92]:this.season==='summer'?[.85,.92,.95]:[.78,.9,.99];
+    gl.uniform3fv(gl.getUniformLocation(this.p,'sky'),sky);
+    gl.uniform3fv(gl.getUniformLocation(this.p,'tone'),this.season==='winter'?[.93,.97,1.06]:this.season==='summer'?[1.06,1.02,.94]:[1,1,1]);
+    gl.uniform1f(gl.getUniformLocation(this.p,'th'),this.thermal?1:0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,this.tex); gl.uniform1i(gl.getUniformLocation(this.p,'tex'),0);
+    const drawBuf=(buf,count)=>{ if(!count)return; gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+      const at=(n,s,o)=>{const l=gl.getAttribLocation(this.p,n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,s,gl.FLOAT,false,36,o*4);};
+      at('p',3,0); at('uv',2,3); at('l',1,5); at('t',3,6); gl.drawArrays(gl.TRIANGLES,0,count); };
+    drawBuf(this.buf,this.count); drawBuf(this.dbuf,this.dcount);
+    ['p','uv','l','t'].forEach(n=>gl.disableVertexAttribArray(gl.getAttribLocation(this.p,n)));
+    if(this.lineCount){gl.useProgram(this.lp); gl.bindBuffer(gl.ARRAY_BUFFER,this.lbuf); const l=gl.getAttribLocation(this.lp,'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,3,gl.FLOAT,false,12,0);
+      gl.uniformMatrix4fv(gl.getUniformLocation(this.lp,'m'),false,m);
+      gl.uniform4fv(gl.getUniformLocation(this.lp,'c'),this.lineColor||[1,1,1,1]); gl.drawArrays(gl.LINES,0,this.lineCount); gl.disableVertexAttribArray(l);}
+  }
+  ray(cx,cy){const r=this.cv.getBoundingClientRect(); const x=(cx-r.left)/r.width*2-1, y=1-(cy-r.top)/r.height*2;
+    const inv=M4.inv(this.matrix()); const un=z=>{const p=[x,y,z,1],o=[0,0,0,0]; for(let i=0;i<4;i++)for(let k=0;k<4;k++)o[i]+=inv[k*4+i]*p[k]; return o.slice(0,3).map(q=>q/o[3]);};
+    const a=un(-1),b=un(1),d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d); return {o:a,d:d.map(q=>q/l)};}
+  pick(cx,cy){
+    const {o,d}=this.ray(cx,cy); const p=[Math.floor(o[0]),Math.floor(o[1]),Math.floor(o[2])];
+    const st=d.map(q=>q>0?1:-1), td=d.map(q=>Math.abs(1/q));
+    const tm=[0,1,2].map(i=>{const b=d[i]>0?p[i]+1:p[i]; return d[i]===0?1e9:(b-o[i])/d[i];});
+    let n=[0,0,0];
+    for(let i=0;i<320;i++){
+      const [x,y,z]=p;
+      const ground = y===-1 && x>=-MARGIN&&x<N+MARGIN&&z>=-MARGIN&&z<N+MARGIN;
+      const id = y>=0&&y<this.cut ? this.blocks[K(x,y,z)] : null;
+      if(ground||id) return {x,y,z,n,id,ground};
+      const a = tm[0]<tm[1]?(tm[0]<tm[2]?0:2):(tm[1]<tm[2]?1:2);
+      p[a]+=st[a]; tm[a]+=td[a]; n=[0,0,0]; n[a]=-st[a];
+      if(p[1]<-3||tm[a]>160)break;
+    }
+    return null;
+  }
+  destroy(){this.dead=true;}
+}
+
+/* ======================================================================
+   소리
+   ====================================================================== */
+let AC=null, soundOn=true;
+function beep(type){ if(!soundOn)return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const seq={place:[[440,.04],[660,.05]],brk:[[160,.06],[110,.08]],ok:[[523,.08],[659,.08],[784,.08],[1047,.18]],bad:[[260,.12],[200,.18]],tick:[[880,.03]]}[type]||[];
+  let t=AC.currentTime; seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain(); o.type=type==='brk'?'square':'triangle'; o.frequency.value=f*(type==='place'?(0.92+Math.random()*.16):1);
+    g.gain.setValueAtTime(.11,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d+.02); t+=d*.85;}); }catch(e){} }
+
+/* ======================================================================
+   게임 상태
+   ====================================================================== */
+function freshState(){return {stage:1,houseName:'',resident:'grandma',wishes:[],predict:'',reason:'',idea:'',
+  blocks:{},rot:{},cat:'struct',tool:'w_brick',mode:'place',boxH:3,turn:0,attempts:[],counted:false,reflect1:'',reflect2:'',season:'winter',bub:0,missionsDone:[],thermal:false,open:false};}
+let S=freshState();
+const SAVE_KEY='energy-house-3d-v2';
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const t=localStorage.getItem(SAVE_KEY); if(t)S=Object.assign(freshState(),JSON.parse(t));}catch(e){}}
+const $=q=>document.querySelector(q);
+const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function toast(msg,party,icon){const t=$('#toast'); t.innerHTML=(icon?ic(icon):'')+`<span>${esc(msg)}</span>`; t.className='toast show'+(party?' party':''); clearTimeout(toast._t); toast._t=setTimeout(()=>t.className='toast',party?2600:2100);}
+const starsOf=R=>{const n=R>=5?5:R>=2.5?4:R>=1.8?3:R>=1?2:1; return '★'.repeat(n)+'☆'.repeat(5-n);};
+function spent(){let c=0; for(const k in S.blocks){const b=BY_ID[S.blocks[k]]; if(b)c+=b.cost;} return c;}
+function renderStages(){const n=['1 구상하기','2 블록으로 짓기','3 입주 평가']; $('#stages').innerHTML=n.map((t,i)=>`<span class="pill ${S.stage===i+1?'on':S.stage>i+1?'done':''}">${t}</span>`).join('');}
+let ENG=null;
+function render(){ if(ENG){ENG.destroy(); ENG=null;} ensureAtlas(); $('#logoIcon').src=tileURL(TL.house); renderStages(); [null,renderPlan,renderBuild,renderResult][S.stage](); save(); }
+
+/* ---------- 1단계 ---------- */
+const WISH_ICON={warmfloor:()=>bic('f_insheat','l'),sunny:()=>ic('sun','l'),solar:()=>bic('r_solar','l'),garden:()=>bic('r_green','l'),cheapbill:()=>ic('coin','l'),cool:()=>ic('flake','l'),big:()=>ic('house','l'),twofloor:()=>ic('layers','l')};
+const PART_ICON={floor:'f_ins',wall:'w_brick',window:'win2',door:'door1',roof:'r_tile'};
+function renderPlan(){
+  $('#main').innerHTML=`
+  <div class="card"><span class="tag">H · 사람이 먼저 생각해요</span>
+    <h2 style="margin-top:8px">1단계 · 어떤 집을 지을까? 구상하기</h2>
+    <p class="hint">여러분은 에너지 건축가! 블록으로 직접 집을 설계해서 입주민이 겨울엔 따뜻하고, 여름엔 시원하고, 돈은 아끼며 살 수 있게 해 주세요. 예산은 ${ic('coin','s')} <b>${BUDGET}코인</b>이에요.</p>
+    <h3>${ic('house')} 우리 집 이름</h3><input type="text" id="hname" maxlength="20" placeholder="예) 햇살 가득 에코하우스" value="${esc(S.houseName)}"></div>
+  <div class="card"><h3>${ic('smile')} 누구를 위한 집인가요?</h3><p class="hint">입주민이 다 지은 집에 들어가서 직접 평가해요!</p>
+    <div class="grid-cards">${Object.entries(RESIDENTS).map(([k,r])=>`<button class="opt ${S.resident===k?'sel':''}" data-res="${k}">${portrait(k,'happy')}${r.name}<small>${r.desc}</small></button>`).join('')}</div></div>
+  <div class="card"><h3>${ic('star')} 우리 집에 꼭 있었으면 하는 것 (최대 3개)</h3>
+    <div class="grid-cards">${WISHES.map(w=>`<button class="opt ${S.wishes.includes(w.id)?'sel':''}" data-wish="${w.id}">${WISH_ICON[w.id]()}${w.name}</button>`).join('')}</div></div>
+  <div class="card"><h3>${ic('thermo')} 내 생각 먼저! 예상해 보기</h3><p class="hint">단열하지 않은 집이라면, 열이 가장 많이 빠져나가는 곳은 어디일까요?</p>
+    <div class="radio-row">${Object.entries(PARTS).map(([k,v])=>`<button class="opt ${S.predict===k?'sel':''}" data-pred="${k}">${bic(PART_ICON[k])}${v}</button>`).join('')}</div>
+    <p style="margin:14px 0 6px;font-weight:900">그렇게 생각한 까닭은?</p>
+    <textarea id="reason" placeholder="예) 창문은 얇은 유리라서 열이 잘 빠져나갈 것 같아요.">${esc(S.reason)}</textarea>
+    <p style="margin:14px 0 6px;font-weight:900">우리 집 설계 아이디어 (모양, 창문 방향, 재료 등)</p>
+    <textarea id="idea" placeholder="예) 남쪽에 큰 창을 내고, 경사 지붕에 태양광을 올린 2층 집을 지을 거예요.">${esc(S.idea)}</textarea></div>
+  <div class="row noprint"><span class="spacer"></span><button class="btn" id="toBuild">${ic('pick')} 설계도 들고 집 지으러 가기</button></div>`;
+  $('#hname').oninput=e=>{S.houseName=e.target.value;save();}; $('#reason').oninput=e=>{S.reason=e.target.value;save();}; $('#idea').oninput=e=>{S.idea=e.target.value;save();};
+  document.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{S.resident=b.dataset.res; beep('tick'); render();});
+  document.querySelectorAll('[data-pred]').forEach(b=>b.onclick=()=>{S.predict=b.dataset.pred; beep('tick'); render();});
+  document.querySelectorAll('[data-wish]').forEach(b=>b.onclick=()=>{const id=b.dataset.wish,i=S.wishes.indexOf(id);
+    if(i>=0)S.wishes.splice(i,1); else if(S.wishes.length<3)S.wishes.push(id); else{toast('3개까지 고를 수 있어요.');return;} beep('tick'); render();});
+  $('#toBuild').onclick=()=>{ if(!S.predict){toast('먼저 열이 가장 많이 빠져나갈 곳을 예상해 보세요!',0,'warn');return;}
+    if(!S.wishes.length){toast('우리 집에 있었으면 하는 것을 1개 이상 골라 주세요!',0,'warn');return;}
+    S.stage=2; render(); window.scrollTo(0,0); };
+}
+
+/* ---------- 2단계 ---------- */
+const MODES=[['place',()=>bic('w_brick'),'쌓기'],['fill',()=>bic('f_ins'),'상자<br>채우기'],['ring',()=>ic('ring'),'벽<br>두르기'],['paint',()=>ic('brush'),'바꾸기'],['erase',()=>ic('pick'),'부수기']];
+const MODE_HELP={place:'블록 면을 누르면 그 옆에 하나씩 쌓여요. (마우스 오른쪽 클릭 = 부수기)',fill:'두 모서리를 차례로 누르면 그 사이를 꽉 채워요. 바닥·지붕 깔 때 좋아요!',
+  ring:'두 모서리를 누르면 테두리에 벽을 둘러요. 높이를 정해 보세요!',paint:'이미 있는 블록을 누르면 고른 블록으로 바뀌어요. 벽을 창문으로 바꿀 때 좋아요.',erase:'누른 블록을 부숴요. 돈은 돌려받아요.'};
+let undoStack=[], firstCorner=null;
+function snapshot(){undoStack.push(JSON.stringify([S.blocks,S.rot])); if(undoStack.length>40)undoStack.shift();}
+function missionList(an){
+  const cnt=t=>Object.values(S.blocks).filter(id=>BY_ID[id]&&t(BY_ID[id])).length;
+  return [['m1','f_ins','바닥 깔기','바닥 블록 4개 이상',cnt(b=>b.id.startsWith('f_'))>=4],
+    ['m2','w_brick','벽 세우기','벽 블록 12개 이상',cnt(b=>b.id.startsWith('w_'))>=12],
+    ['m3','door1','문 달기','문 블록 놓기',cnt(b=>b.type==='door')>=1],
+    ['m4','win2','창문 달기','창문 2개 이상',cnt(b=>b.type==='window')>=2],
+    ['m5','r_slope','지붕 덮어 집 안 완성!','벽과 지붕으로 사방을 막기',an.V>0],
+    ['m6','boiler','난방 설비 놓기','집 안에 보일러·히트펌프 또는 열선 바닥',an.V>0&&an.heaterEff>0],
+    ['m7','led','전등 놓기','집 안에 전등 놓기',an.V>0&&an.lamps>0]];
+}
+function slopeDir(){ if(!ENG)return 0; const vx=-Math.sin(ENG.yaw), vz=-Math.cos(ENG.yaw);
+  const base = Math.abs(vx)>Math.abs(vz) ? (vx>0?1:3) : (vz>0?2:0); return (base+S.turn)%4; }
+function renderBuild(){
+  const left=BUDGET-spent();
+  $('#main').innerHTML=`
+  <div class="bwrap"><div>
+    <div class="card" style="padding:12px">
+      <div class="viewport" id="vp"><canvas id="cv"></canvas>
+        <div class="hud">
+          <div class="hud-top"><span class="chip ${left<0?'over':''}" id="chipMoney"></span><span class="chip" id="chipV"></span><span class="chip" id="chipN"></span></div>
+          <div class="modes noprint">${MODES.map(([m,icf,n])=>`<button class="mode ${S.mode===m?'on':''}" data-mode="${m}">${icf()}${n}</button>`).join('')}
+            <button class="mode" id="undoBtn">${ic('undo')}되돌리기</button></div>
+          <div class="heightbox noprint" id="hbox">높이 <button data-h="-1">−</button><b id="hval">${S.boxH}</b>칸<button data-h="1">+</button></div>
+          <div class="turnbox noprint" id="tbox">경사 방향 <button class="turnbtn" id="turnBtn">↻</button></div>
+          <div class="cam noprint"><button id="rl" title="왼쪽으로 돌리기">⟲</button><button id="rr" title="오른쪽으로 돌리기">⟳</button><button id="zi">＋</button><button id="zo">－</button><button id="top" title="위에서 보기">⤓</button></div>
+          <div class="cutbox noprint">${ic('layers','s')} 위층 숨기기 <input type="range" id="cut" min="1" max="${H}" value="${H}"><b id="cutv">끔</b></div>
+          <div class="helpline" id="help"></div>
+        </div></div>
+      <div class="tabs">${CATS.map(([c,n])=>`<button class="tab ${S.cat===c?'on':''}" data-cat="${c}">${n.replace(/^\S+\s/,'')}</button>`).join('')}</div>
+      <div class="hotbar" id="hotbar"></div>
+      <div class="tooldesc" id="tdesc"></div>
+    </div></div>
+    <div>
+      <div class="card"><span class="tag">A · 직접 짓고 확인해요</span>
+        <h3 style="margin-top:8px">${ic('trophy')} 건축 미션 <span id="mcount"></span></h3>
+        <div class="xp"><i id="mbar" style="width:0"></i></div>
+        <ul class="missions" id="missions"></ul>
+        <p class="hint" style="margin:8px 0 0;font-size:13.5px">끌기: 화면 돌리기 · 휠/두 손가락: 확대<br>${ic('sun','s')} 해와 '남' 표지판 쪽이 남쪽이에요.</p></div>
+      <div class="card noprint" style="display:grid;gap:8px">
+        <button class="btn gray" id="starter">${ic('house')} 연습용 오두막 불러오기</button>
+        <button class="btn gray" id="clearAll">${ic('pick')} 모두 부수고 빈 땅</button>
+        <button class="btn gray" id="backPlan">구상 다시 보기</button>
+        <button class="btn green" id="moveIn">${ic('smile')} 입주하기! 평가 받기</button></div>
+    </div></div>`;
+  try{ ENG=new Engine($('#cv')); }catch(e){ $('#vp').innerHTML='<div class="nogl">이 기기에서는 3D 그래픽(WebGL)을 쓸 수 없어요. 크롬이나 엣지 최신 버전에서 열어 주세요.</div>'; return; }
+  ENG.setAtlas(ATLAS); ENG.blocks=S.blocks; ENG.rot=S.rot; ENG.rebuild(); ENG.setLines([]);
+  const hot=$('#hotbar');
+  const drawHot=()=>{hot.innerHTML=''; BLOCKS.filter(b=>b.cat===S.cat).forEach(b=>{const d=document.createElement('button'); d.className='slot'+(S.tool===b.id?' sel':'');
+      d.innerHTML=`<img class="px" style="width:44px;height:44px;display:block;margin:0 auto 3px" src="${blockURL(b.id)}">${b.name}<span class="c">${ic('coin','s')}${b.cost}</span>`;
+      d.onclick=()=>{S.tool=b.id; beep('tick'); if(S.mode==='erase'){S.mode='place';} syncModes(); drawHot(); desc(); save();}; hot.appendChild(d);});};
+  const desc=()=>{const b=BY_ID[S.tool]; $('#tdesc').innerHTML=b?`<b>${b.name}</b> · ${ic('coin','s')} ${b.cost}코인 ${b.R?`· 단열 <span class="stars">${starsOf(b.R)}</span>`:b.deco?'· 꾸미기용 (에너지에는 영향 없어요)':''}<br>${b.desc}`:'';};
+  const syncModes=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===S.mode)); $('#help').textContent=MODE_HELP[S.mode];
+    $('#hbox').style.display=(S.mode==='fill'||S.mode==='ring')?'flex':'none';
+    $('#tbox').style.display=((BY_ID[S.tool].shape==='slope'||BY_ID[S.tool].rotate)&&S.mode!=='erase')?'flex':'none'; $('#tbox').firstChild.textContent=BY_ID[S.tool].shape==='slope'?'경사 방향 ':'놓는 방향 ';
+    $('#tbox').style.top=(S.mode==='fill'||S.mode==='ring')?'96px':'54px'; firstCorner=null; ENG.setLines([]);};
+  drawHot(); desc(); syncModes();
+  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat; document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));
+    if(BY_ID[S.tool].cat!==S.cat)S.tool=BLOCKS.find(x=>x.cat===S.cat).id; drawHot(); desc(); syncModes(); save();});
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode; beep('tick'); syncModes(); save();});
+  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{S.boxH=Math.max(1,Math.min(H,S.boxH+ +b.dataset.h)); $('#hval').textContent=S.boxH; save();});
+  $('#turnBtn').onclick=()=>{S.turn=(S.turn+1)%4; toast('경사 방향을 돌렸어요.'); save();};
+  $('#undoBtn').onclick=()=>{if(!undoStack.length){toast('되돌릴 것이 없어요.');return;} const [b,r]=JSON.parse(undoStack.pop()); S.blocks=b; S.rot=r; beep('brk'); changed(true);};
+  $('#rl').onclick=()=>{ENG.yaw-=Math.PI/4; ENG.dirty=true;}; $('#rr').onclick=()=>{ENG.yaw+=Math.PI/4; ENG.dirty=true;};
+  $('#zi').onclick=()=>{ENG.dist=Math.max(8,ENG.dist-3); ENG.dirty=true;}; $('#zo').onclick=()=>{ENG.dist=Math.min(50,ENG.dist+3); ENG.dirty=true;};
+  $('#top').onclick=()=>{ENG.pitch=ENG.pitch>1.3?0.6:1.45; ENG.dirty=true;};
+  $('#cut').oninput=e=>{const v=+e.target.value; ENG.cut=v; $('#cutv').textContent=v>=H?'끔':v+'층부터'; ENG.rebuild();};
+  $('#backPlan').onclick=()=>{S.stage=1; render(); window.scrollTo(0,0);};
+  $('#starter').onclick=()=>{ if(Object.keys(S.blocks).length && !confirm('지금 지은 집을 지우고 연습용 오두막을 불러올까요?'))return; snapshot(); const h=starterHut(); S.blocks=h.b; S.rot=h.r;
+    ENG.popIn(Object.keys(S.blocks),[N/2,0,N/2]); changed(true); beep('ok'); toast('벽돌 오두막을 불러왔어요. 에너지를 아끼는 집으로 고쳐 보세요!',0,'house');};
+  $('#clearAll').onclick=()=>{ if(!confirm('모든 블록을 부술까요? (되돌리기로 살릴 수 있어요)'))return; snapshot(); Object.entries(S.blocks).slice(0,80).forEach(([k,id])=>ENG.burst(k,id)); S.blocks={}; S.rot={}; beep('brk'); changed(true);};
+  $('#moveIn').onclick=()=>{const an=analyze(S.blocks,S);
+    if(an.V===0){beep('bad'); toast('아직 집 안 공간이 없어요! 바닥 위에 벽을 사방으로 두르고 지붕까지 덮어야 해요.',0,'warn'); return;}
+    S.stage=3; S.counted=false; S.bub=0; S.open=true; S.thermal=false; S.cam=null; render(); window.scrollTo(0,0);};
+  bindView($('#cv'),true);
+  changed(false,true);
+}
+function starterHut(){const b={}, r={}; const x0=4,z0=4,w=6;
+  for(let x=x0;x<x0+w;x++)for(let z=z0;z<z0+w;z++)b[K(x,0,z)]='f_bare';
+  for(let y=1;y<=3;y++)for(let x=x0;x<x0+w;x++)for(let z=z0;z<z0+w;z++){if(x===x0||x===x0+w-1||z===z0||z===z0+w-1)b[K(x,y,z)]='w_brick';}
+  // 박공지붕: 남쪽·북쪽 가장자리는 경사, 가운데는 평평하게 덮기
+  for(let x=x0;x<x0+w;x++)for(let lv=0;lv<3;lv++){const y=4+lv, zn=z0+lv, zs=z0+w-1-lv;
+    b[K(x,y,zn)]='r_slope'; r[K(x,y,zn)]=2; b[K(x,y,zs)]='r_slope'; r[K(x,y,zs)]=0;
+    for(let z=zn+1;z<zs;z++) b[K(x,y,z)]='r_tile';}
+  b[K(x0+2,1,z0+w-1)]='door1'; b[K(x0+2,2,z0+w-1)]='door1';
+  [[x0+4,2,z0+w-1],[x0,2,z0+2],[x0+w-1,2,z0+3],[x0+2,2,z0],[x0+3,2,z0]].forEach(p=>b[K(...p)]='win1');
+  b[K(x0+2,1,z0+2)]='boiler'; b[K(x0+3,3,z0+3)]='bulb'; return {b,r};}
+function changed(rebuild=true,silent=false){
+  if(ENG){ENG.blocks=S.blocks; ENG.rot=S.rot; if(rebuild)ENG.rebuild();}
+  const an=analyze(S.blocks,S); const left=BUDGET-spent();
+  const cm=$('#chipMoney'); if(cm){cm.innerHTML=`${ic('coin','s')} ${left} / ${BUDGET}`; cm.classList.toggle('over',left<0);}
+  const cv=$('#chipV'); if(cv)cv.innerHTML=`${ic('house','s')} ${an.V>0?`집 안 ${an.V}칸`:'집 안 아직 없음'}`;
+  const cn=$('#chipN'); if(cn)cn.innerHTML=`${bic('w_brick','s')} ${Object.keys(S.blocks).length}개`;
+  const ml=missionList(an), done=ml.filter(m=>m[4]).length;
+  const ul=$('#missions'); if(ul) ul.innerHTML=ml.map(([id,b,t,d,ok])=>`<li class="${ok?'ok':''}">${bic(b)}<span>${t}<small>${d}</small></span>${ok?ic('check','ck'):ic('lock','ck s')}</li>`).join('');
+  if($('#mcount'))$('#mcount').textContent=`${done}/${ml.length}`; if($('#mbar'))$('#mbar').style.width=(done/ml.length*100)+'%';
+  let fresh=null; ml.forEach(([id,,t,,ok])=>{ if(ok&&!S.missionsDone.includes(id)){S.missionsDone.push(id); fresh=[id,t];} });
+  if(fresh&&!silent){beep('ok'); toast(`미션 완료! ${fresh[1]}${fresh[0]==='m5'?` (집 안 ${an.V}칸)`:''}`,true,'trophy');}
+  save();
+}
+function bindView(cv,building){
+  const pts=new Map(); let drag=false,start=null,pinch0=0,dist0=0;
+  cv.oncontextmenu=e=>e.preventDefault();
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); drag=false; start={x:e.clientX,y:e.clientY,b:e.button}; if(ENG)ENG.intro=null;
+    if(pts.size===2){const [a,b]=[...pts.values()]; pinch0=Math.hypot(a.x-b.x,a.y-b.y); dist0=ENG.dist;}};
+  cv.onpointermove=e=>{
+    if(!pts.has(e.pointerId)){ if(building&&e.pointerType==='mouse')hover(e.clientX,e.clientY); return; }
+    const p=pts.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y; pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){const [a,b]=[...pts.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); if(pinch0)ENG.dist=Math.max(8,Math.min(50,dist0*pinch0/d)); drag=true; ENG.dirty=true; return;}
+    if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>7)drag=true;
+    if(drag){ENG.yaw-=dx*0.008; ENG.pitch=Math.max(0.12,Math.min(1.5,ENG.pitch+dy*0.006)); ENG.dirty=true;}};
+  cv.onpointerup=e=>{ if(!pts.has(e.pointerId))return; const single=pts.size===1; pts.delete(e.pointerId);
+    if(single&&!drag&&building)act(e.clientX,e.clientY,start.b===2); if(pts.size<2)pinch0=0; };
+  cv.onpointercancel=e=>{pts.delete(e.pointerId);};
+  cv.onwheel=e=>{e.preventDefault(); ENG.dist=Math.max(8,Math.min(50,ENG.dist+Math.sign(e.deltaY)*1.5)); ENG.dirty=true;};
+}
+const targetCell=h=>({x:h.x+h.n[0],y:h.y+h.n[1],z:h.z+h.n[2]});
+const inLotP=p=>p.x>=0&&p.x<N&&p.z>=0&&p.z<N&&p.y>=0&&p.y<H;
+function boxOf(a,b,ring){const mn=[Math.min(a.x,b.x),Math.min(a.y,b.y),Math.min(a.z,b.z)],mx=[Math.max(a.x,b.x),Math.max(a.y,b.y),Math.max(a.z,b.z)];
+  if(mn[1]===mx[1])mx[1]=Math.min(H-1,mn[1]+S.boxH-1); return {mn,mx,ring};}
+function hover(cx,cy){
+  const h=ENG.pick(cx,cy); if(!h){ENG.setLines([]);return;}
+  const tgt=S.mode==='place'||S.mode==='fill'||S.mode==='ring';
+  const p=tgt?targetCell(h):(h.ground?null:{x:h.x,y:h.y,z:h.z});
+  if(!p||!inLotP(p)){ENG.setLines([]);return;}
+  if(firstCorner){const bx=boxOf(firstCorner,p); ENG.lineColor=[1,.6,.1,1]; ENG.setLines([{min:bx.mn,max:bx.mx.map(v=>v+1)}]);}
+  else{ENG.lineColor=S.mode==='erase'?[1,.25,.25,1]:[1,1,1,1]; ENG.setLines([{min:[p.x,p.y,p.z],max:[p.x+1,p.y+1,p.z+1]}]);}
+}
+function place(k){ const b=BY_ID[S.tool]; S.blocks[k]=S.tool; if(b.shape==='slope'||b.rotate) S.rot[k]=slopeDir(); else delete S.rot[k]; }
+function act(cx,cy,right){
+  const h=ENG.pick(cx,cy); if(!h)return; const mode=right?'erase':S.mode;
+  if(mode==='erase'||mode==='paint'){ if(h.ground)return; const k=K(h.x,h.y,h.z); snapshot();
+    if(mode==='erase'){ENG.burst(k,S.blocks[k]); delete S.blocks[k]; delete S.rot[k]; beep('brk');}
+    else{ if(S.blocks[k]===S.tool&&BY_ID[S.tool].shape!=='slope'&&!BY_ID[S.tool].rotate){undoStack.pop();return;} place(k); ENG.popIn([k]); beep('place'); }
+    changed(); return; }
+  const p=targetCell(h); if(!inLotP(p)){toast('경계선 안쪽 땅에만 지을 수 있어요. (높이는 10칸까지)',0,'warn');return;}
+  if(mode==='place'){const k=K(p.x,p.y,p.z); if(S.blocks[k])return; snapshot(); place(k); ENG.popIn([k]); beep('place'); changed(); hover(cx,cy); return;}
+  if(!firstCorner){firstCorner=p; beep('tick'); toast('첫 모서리를 찍었어요. 반대쪽 모서리를 누르세요!'); hover(cx,cy); return;}
+  const bx=boxOf(firstCorner,p,mode==='ring'), origin=[firstCorner.x,firstCorner.y,firstCorner.z]; firstCorner=null;
+  const vol=(bx.mx[0]-bx.mn[0]+1)*(bx.mx[1]-bx.mn[1]+1)*(bx.mx[2]-bx.mn[2]+1);
+  if(vol>700){toast('한 번에 너무 많아요! 조금 더 작게 나눠서 지어 보세요.',0,'warn'); ENG.setLines([]); return;}
+  snapshot(); const keys=[];
+  for(let y=bx.mn[1];y<=bx.mx[1];y++)for(let z=bx.mn[2];z<=bx.mx[2];z++)for(let x=bx.mn[0];x<=bx.mx[0];x++){
+    if(bx.ring&&!(x===bx.mn[0]||x===bx.mx[0]||z===bx.mn[2]||z===bx.mx[2]))continue;
+    const k=K(x,y,z); if(!S.blocks[k]){place(k); keys.push(k);} }
+  if(!keys.length){undoStack.pop(); toast('채울 빈칸이 없어요.');} else {ENG.popIn(keys,origin); beep('place'); setTimeout(()=>beep('place'),120); toast(`블록 ${keys.length}개를 놓았어요!`);}
+  ENG.setLines([]); changed();
+}
+
+/* ---------- 3단계 ---------- */
+function renderResult(){
+  const r=analyze(S.blocks,S); if(r.empty){S.stage=2; render(); return;}
+  const first=!S.counted;
+  if(first){S.attempts.push({n:S.attempts.length+1,grade:r.grade,overall:r.overall,build:r.build,year:r.yearCost,total:r.total10,wT:r.wT,V:r.V}); S.counted=true;}
+  const R=RESIDENTS[S.resident];
+  const titles={S:'전설의 에너지 건축가',A:'에너지 박사 건축가',B:'솜씨 좋은 건축가',C:'조금만 더! 견습 건축가',D:'다시 도전! 새내기 건축가'};
+  const temp=S.season==='winter'?r.wT:r.sT;
+  const mood=S.season==='winter'?(r.wT<19?'cold':r.wT>25?'hot':'happy'):(r.sT>27?'hot':'happy');
+  const cm=r.comments; S.bub=Math.min(S.bub,cm.length-1); const cur=cm[S.bub];
+  const tot=Object.values(r.part).reduce((a,b)=>a+b,0)||1, leaks=Object.entries(r.part).sort((a,b)=>b[1]-a[1]), top=leaks[0][0];
+  const gcol=v=>v>=80?'repeating-linear-gradient(90deg,#8ee05a 0 10px,#6cc63d 10px 12px)':v>=55?'repeating-linear-gradient(90deg,#ffd166 0 10px,#f0b93a 10px 12px)':'repeating-linear-gradient(90deg,#ff7a6b 0 10px,#e0544a 10px 12px)';
+  const scoreRow=(icon,n,v)=>`<div class="score"><span>${ic(icon)}${n}</span><div class="gauge"><i style="width:${v}%;background:${gcol(v)}"></i></div><span>${v}</span></div>`;
+  const BADGE_IC=['sun','bolt','coin','thermo','layers','star','brush'];
+  $('#main').innerHTML=`
+  <div class="card"><div class="row"><div class="grade">${r.grade}</div>
+    <div><span class="tag">A · 입주민이 평가해요</span><h2 style="margin:6px 0 0">${esc(S.houseName||'우리 집')} 입주 평가</h2>
+    <div style="font-weight:900;color:#c25a00;display:flex;align-items:center;gap:6px">${ic('trophy','s')} ${titles[r.grade]} · 종합 ${r.overall}점</div></div></div></div>
+  <div class="res-top">
+    <div class="card" style="padding:12px">
+      <div class="row" style="margin-bottom:8px"><h3 style="margin:0">${ic('house')} ${R.name}의 집</h3><span class="spacer"></span>
+        <div class="toggles noprint"><button data-season="winter" class="${S.season==='winter'?'on':''}">${ic('flake','s')}겨울</button><button data-season="summer" class="${S.season==='summer'?'on':''}">${ic('sun','s')}여름</button>
+        <button id="thBtn" class="${S.thermal?'on':''}">${ic('camera','s')}열화상</button><button id="openBtn" class="${S.open?'on':''}">${ic('eye','s')}지붕 열기</button></div></div>
+      <div class="viewport ${S.thermal?'thermal':S.season}" id="vp" style="height:min(52vh,470px);min-height:320px"><canvas id="cv"></canvas>
+        ${S.thermal?'':S.season==='winter'?'<div class="snow"></div>':'<div class="glare"></div>'}
+        <div class="hud"><div class="cam noprint"><button id="rl">⟲</button><button id="rr">⟳</button><button id="zi">＋</button><button id="zo">－</button></div>
+          ${S.thermal?`<div class="cutbox" style="left:10px;right:auto"><span class="legend"><i style="background:#285ae6"></i>잘 막음 <i style="background:#ffdc3c"></i>보통 <i style="background:#e61e28"></i>많이 샘</span></div>
+          <div class="helpline" style="left:10px;right:auto;bottom:52px">${S.season==='winter'?'빨간 알갱이 = 집 안의 열이 바깥으로 빠져나가는 모습':'주황 알갱이 = 바깥의 열이 집 안으로 들어오는 모습'}</div>`:''}</div></div>
+      <div class="talk">${portrait(S.resident,mood,mood==='cold'?'shiver':mood==='happy'?'hop':'')}
+        <div class="bubble">${cur.k==='bad'?ic('warn','s'):ic('smile','s')} ${esc(strip(cur.t))}${cur.tip?`<span class="tip">과학 한 스푼: ${esc(strip(cur.tip))}</span>`:''}</div></div>
+      <div class="row noprint" style="margin-top:10px"><button class="btn gray small" id="prevB" ${S.bub===0?'disabled':''}>◀ 이전</button>
+        <span class="spacer" style="text-align:center;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px">${S.bub+1} / ${cm.length} · ${ic('thermo','s')} ${S.season==='winter'?'겨울':'여름'} 실내 ${temp}℃</span>
+        <button class="btn small" id="nextB" ${S.bub>=cm.length-1?'disabled':''}>다음 말 ▶</button></div>
+    </div>
+    <div>
+      <div class="card"><h3>${ic('star')} 평가표</h3>
+        ${scoreRow('thermo','단열',r.sc.warm)}${scoreRow('bolt','에너지 절약',r.sc.save)}${scoreRow('coin','경제성',r.sc.money)}${scoreRow('heart','쾌적함',r.sc.comfy)}
+        <table class="money">
+          <tr><td>${ic('house','s')} 집 안 크기</td><td>${r.V}칸${r.floors>=2?' (2층 이상)':''}</td></tr>
+          <tr><td>${ic('pick','s')} 건축비</td><td style="color:${r.build>BUDGET?'var(--red)':'inherit'}">${r.build}코인${r.build>BUDGET?' (예산 초과!)':''}${r.decoCost?`<br><small style="font-weight:700;color:var(--sub)">꾸미기 ${r.decoCost}코인 포함</small>`:''}</td></tr>
+          <tr><td>${ic('bolt','s')} 1년에 쓰는 에너지</td><td>${Math.round(r.use)}</td></tr>
+          <tr><td>${bic('r_solar','s')} 태양광으로 만든 에너지</td><td>${r.solar}</td></tr>
+          <tr><td>${ic('coin','s')} 1년 에너지 요금</td><td>${r.yearCost}코인</td></tr>
+          <tr><td>${ic('coin','s')} <b>10년 총비용</b><small style="font-weight:600;color:var(--sub)">(꾸미기 제외)</small></td><td>${r.total10}코인</td></tr>
+          <tr><td>${ic('thermo','s')} 겨울 / 여름 실내</td><td>${r.wT}℃ / ${r.sT}℃</td></tr>
+        </table></div>
+      <div class="card"><h3>${ic('trophy')} 배지</h3><div class="badges">${r.badges.map(([n,ok],i)=>`<span class="badge ${ok?'':'no'}">${ic(BADGE_IC[i],'s')}${strip(n)}</span>`).join('')}</div></div>
+    </div></div>
+  <div class="res-top">
+    <div class="card"><h3>${ic('camera')} 열이 어디로 빠져나갔을까?</h3>
+      ${leaks.map(([k,v])=>`<div class="leak"><span style="display:flex;align-items:center;gap:4px">${bic(PART_ICON[k],'s')}${PARTS[k]}</span><div class="gauge"><i style="width:${Math.round(v/tot*100)}%;background:repeating-linear-gradient(90deg,#ff7a6b 0 10px,#e0544a 10px 12px)"></i></div><span>${Math.round(v/tot*100)}%</span></div>`).join('')}
+      <p class="hint" style="margin-top:10px">처음 예상: <b>${PARTS[S.predict]||'-'}</b> → 실제로 가장 많이 빠져나간 곳: <b>${PARTS[top]}</b>${S.predict===top?' — 예상 적중!':''}</p>
+      <p class="hint" style="margin:0">열화상을 켜면 열이 새는 블록이 빨갛게 보여요. 블록을 겹쳐 쌓으면 열저항이 더해져서 파랗게 변해요.</p></div>
+    <div class="card"><h3>${ic('smile')} ${R.name}의 입주 일기</h3>
+      <ul class="diary">${cm.map(x=>`<li class="${x.k}">${x.k==='bad'?ic('warn','s'):ic('check','s')}<span>${esc(strip(x.t))}${x.tip?`<small>${esc(strip(x.tip))}</small>`:''}</span></li>`).join('')}</ul></div>
+  </div>
+  <div class="card"><span class="tag">H · 사람이 다시 생각해요</span><h3 style="margin-top:8px">3단계 · 평가를 보고 생각 정리하기</h3>
+    <p class="hint">입주민의 평가가 모두 맞을까요? 이 평가는 단순하게 만든 계산 규칙으로 나온 결과예요. 고개가 끄덕여지는 말과 그렇지 않은 말을 나눠 보세요.</p>
+    <p style="margin:6px 0;font-weight:900">입주민의 말 중 동의하는 것 / 동의하지 않는 것과 그 까닭</p>
+    <textarea id="ref1" placeholder="예) 지붕으로 열이 샌다는 말에 동의해요. 열화상에서 지붕이 빨갛게 보였어요.">${esc(S.reflect1)}</textarea>
+    <p style="margin:12px 0 6px;font-weight:900">다음에 고쳐 지을 점 (무엇을, 왜 바꿀까요?)</p>
+    <textarea id="ref2" placeholder="예) 기와 지붕을 단열 지붕으로 바꾸고, 북쪽 창문은 줄이고 남쪽에 창을 낼래요.">${esc(S.reflect2)}</textarea>
+    ${S.attempts.length>1?`<h3 style="margin-top:16px">${ic('layers')} 고쳐 지은 기록</h3><table class="hist"><tr><th>도전</th><th>등급</th><th>종합</th><th>집 안</th><th>건축비</th><th>1년 요금</th><th>10년 총비용</th><th>겨울</th></tr>
+      ${S.attempts.map(a=>`<tr><td>${a.n}</td><td><b>${a.grade}</b></td><td>${a.overall}</td><td>${a.V}칸</td><td>${a.build}</td><td>${a.year}</td><td>${a.total}</td><td>${a.wT}℃</td></tr>`).join('')}</table>`:''}
+    <div class="row noprint" style="margin-top:16px"><button class="btn gray" id="printBtn">결과 인쇄하기</button><span class="spacer"></span>
+      <button class="btn" id="remodel">${ic('pick')} 집 고치러 가기 (리모델링)</button></div></div>`;
+  try{ ENG=new Engine($('#cv')); }catch(e){ $('#vp').innerHTML='<div class="nogl">이 브라우저에서는 3D를 볼 수 없어요.</div>'; ENG=null; }
+  if(ENG){ ENG.setAtlas(ATLAS); ENG.blocks=S.blocks; ENG.rot=S.rot; ENG.blockU=r.blockU; ENG.season=S.season; ENG.thermal=!!S.thermal;
+    ENG.cut=S.open&&r.charPos?Math.min(H,r.charPos[1]+2):H;
+    if(r.charPos) ENG.char={p:r.charPos,mood};
+    if(S.thermal && r.leaks.length){ const L=r.leaks.filter(l=>l.U>0.3); const use=L.length?L:r.leaks; const cum=[]; let s=0; use.forEach(l=>{s+=l.U*l.U; cum.push(s);});
+      ENG.emit={leaks:use,mode:S.season==='winter'?'out':'in',rate:Math.min(60,10+s*1.2),pick:()=>{const t=Math.random()*s; let i=cum.findIndex(c=>c>=t); return use[Math.max(0,i)];}}; }
+    ENG.rebuild(); ENG.setLines([]); bindView($('#cv'),false);
+    if(S.cam){ENG.yaw=S.cam[0];ENG.pitch=S.cam[1];ENG.dist=S.cam[2];}
+    else if(first){ENG.intro={t0:performance.now(),y0:ENG.yaw+1.6,y1:ENG.yaw,d0:38,d1:ENG.dist,p0:1.1,p1:ENG.pitch}; ENG.yaw+=1.6; ENG.dist=38; ENG.pitch=1.1;}
+    const keep=()=>{S.cam=[ENG.yaw,ENG.pitch,ENG.dist];};
+    $('#rl').onclick=()=>{ENG.yaw-=Math.PI/4;ENG.dirty=true;keep();}; $('#rr').onclick=()=>{ENG.yaw+=Math.PI/4;ENG.dirty=true;keep();};
+    $('#zi').onclick=()=>{ENG.dist=Math.max(8,ENG.dist-3);ENG.dirty=true;keep();}; $('#zo').onclick=()=>{ENG.dist=Math.min(50,ENG.dist+3);ENG.dirty=true;keep();};
+    $('#cv').addEventListener('pointerup',keep);
+  }
+  const keepCam=()=>{if(ENG&&!ENG.intro)S.cam=[ENG.yaw,ENG.pitch,ENG.dist];};
+  $('#thBtn').onclick=()=>{S.thermal=!S.thermal; keepCam(); beep('tick'); render();};
+  $('#openBtn').onclick=()=>{S.open=!S.open; keepCam(); beep('tick'); render();};
+  $('#ref1').oninput=e=>{S.reflect1=e.target.value;save();}; $('#ref2').oninput=e=>{S.reflect2=e.target.value;save();};
+  document.querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{S.season=b.dataset.season; keepCam(); beep('tick'); render();});
+  $('#prevB').onclick=()=>{S.bub=Math.max(0,S.bub-1); keepCam(); beep('tick'); render();}; $('#nextB').onclick=()=>{S.bub=Math.min(cm.length-1,S.bub+1); keepCam(); beep('tick'); render();};
+  $('#printBtn').onclick=()=>window.print();
+  $('#remodel').onclick=()=>{ if(!S.reflect2.trim()){toast('먼저 "다음에 고쳐 지을 점"을 적어 주세요!',0,'warn'); $('#ref2').focus(); return;}
+    S.stage=2; S.counted=false; S.cam=null; render(); window.scrollTo(0,0); toast('설계를 고쳐 보세요! 다 고치면 다시 입주해요.',0,'pick'); };
+  if(first){ setTimeout(()=>beep(r.grade==='D'?'bad':'ok'),400); }
+}
+
+/* ---------- 시작 ---------- */
+function init(){
+  load(); render();
+  $('#resetBtn').onclick=()=>{ if(confirm('지금까지 지은 집과 기록이 모두 지워져요. 처음부터 다시 할까요?')){ S=freshState(); undoStack=[]; try{localStorage.removeItem(SAVE_KEY);}catch(e){} render(); window.scrollTo(0,0);} };
+  $('#soundBtn').onclick=()=>{soundOn=!soundOn; $('#soundBtn').textContent=soundOn?'소리 켬':'소리 끔';};
+  window.addEventListener('resize',()=>{if(ENG)ENG.dirty=true;});
+}
+if(typeof document!=='undefined') init();
+if(typeof module!=='undefined') module.exports={analyze,freshState,K,BUDGET,N,H};
+</script>
+</body>
+</html>
